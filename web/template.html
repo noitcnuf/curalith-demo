@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curalith demo: where the models disagree, the physician decides</title>
+<meta name="description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:title" content="Curalith demo: where the models disagree, the physician decides">
+<meta property="og:description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:image" content="https://noitcnuf.github.io/curalith-demo/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230284c7'/%3E%3Cpath d='M7 24s6.5-11 17-11 17 11 17 11-6.5 11-17 11S7 24 7 24z' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='24' cy='24' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* The eight letters of the wordmark, cut from Dancing Script and renamed. Copyright 2016 The Dancing Script Project Authors,
+   https://github.com/googlefonts/DancingScript, SIL Open Font License 1.1. */
+@font-face { font-family:Wordmark; src:url(data:font/woff2;base64,d09GMgABAAAAAAjMABAAAAAAD3wAAAhvAAIAQgAAAAAAAAAAAAAAAAAAAAAAAAAAGiAbgWocgkAGYD9TVEFUKgBcEQgKkFyOMQE2AiQDPAsgAAQgBYNYByAMBxsdDVGUMFI2xRcHmVw/iyE2scFiE2YNQ2gsUmmjedP5d/bcjIfv5z7PfclPdreQLQCqnQpHrABQEbhWEbnauloyqooIMjyd+q/Q5QLdJbnEi1SsaR2wQgqn8sRsTgZVgzMwA/mz5cPufwBf2A04dbU5OzRaftyv1e12iXSfxEXESrsIkdb+3s7GO7P9j0YTbYRojexaRUOyEgk1U0JmXcxSdOKEdayYnPjje4UE2lN1ISnxYJhcv0KLoRJFTpiUXw4Im1dM7QcEOXx/9Nu0ZrgfxIPZ5VJm0mI0tg/QQme4kqy6Dit023b1Z5IppF01W7dopVOkvsGRBaXFEEauSXHTnw2GjpgAO1ABa2igOEjgL8YtecBtjUJy7mAxYxda+VTjS8v5DNPv1fBZZhtFRvHs0jysW4gliQPLpifmmDnmjg2jUL7hrwCqzV0dzSBx84CnFxhMls0szDW9+LVCwArWYMldsmupVbbSK0YDLAv7v1bYlYrtVwM27UAzQCtLEYIFiVsjHaxoncvjfXxtwp4Opvm+6WwrsVSiey5FA/yj51vBdeNNy8b/vySfEolEe8xIz3FgU86yqGkbfRt2ruucGvEaixAtxVdATTK6PypMRZvCsOO78+rCeM269Bo2rRZgnWTqL7tdtpiwycaifRlhWIHTxP5F2oL0hexKoRGfK9BwtYb43MgMHhRtY60ErL2wSvzn5DQsJZeIb6HAcIXv9esIb1h8BM7/BAiFLrf49iFbbt06Fd5DkC8UCoWAVy9w/nA4SXxvdYHvqlfzA5KxLRHeY+S0x8915X0mWyjHcCOBEULNkSPAhL/NTQ+WQqLNGHo9lOUrKiQ9yi/dDeOhnYyAO0K3nunQhW2yNhgEAlGD2hjRPXvaank5GAqerz18LngqvKOI77pZ4bt5JNfICA/SGR4srvMja32HIryPcP4AcPlpV/nYxDYZzhwHPJrPKxaRymsUV3SQ5CpkC12UnHowWFvCSaMR3gOZ6DJOGzl44WizrR49u4WJj4TRl4Pdo/uQiJEA/VRlutB0fv8RqeB2KNnng4Kh3GI97hG8x4URoI+L0MQEhK7dwnthI4EAcCQooU1f0kS279B2lncLeuD65e5Htt88FArJkLFbME10Lg6Qa5Q+viVxYdzS7nkcfENiPriWtwbyvRZdX6EVmnYNc80nHtZKEhbQ/Ejw+nVG4IxecS/1fREybDWQifputDqPg28Ieh3mEtqN2Udr/GH3lj28vbch313JnLt1XAqHw9gYQna9G8glcvD/Hs5/WumosckGs4q0O8rWdg9Oz01XuHUcqkNo3kJPUPR/aJTaaLRKlrLOXDlsWS3baNZj7t8TU7oyqprHMIGxoXeaEWj4D5QiXmlqsc1YJJXJukTMT5oYggREh7FHi+Qu1M4RM9EegynJniGOyk35JyGB0B5HJn5NZrnzVcWPK4ylLrVYUojFJMSMWg3gMxotV6HlLk5el+szD2WaUSoOwRhFypq0Sotj0lOiuZ+VQIg9gplFxjM6Ppf9F8J3lDFoRBj1Gxyu94ozi+0aucjCpv/yKcoqIzGn/8+2Ht2f03wm0aR0Cm1yQnQEKDelVCUPAFfyIRFKsmL5k8yH6NA7MPyZzMLNE4raGcICs6L8MLeipz79LnknBeExSQVU6l4QVZ5KJ1qcvt7qsw2mmynwV4sqjFWp6zL1FrWcqmlGJB46q1DriGXIKps98n+puVWTG+VViI0WJyLF5yaWJXdpp4IgU7SEy8VyjzM53IyqpM5/9r6laqmfIHLiINgSE7MlCv7c/4rPWb2UToJwDBW+dCksN5eUJoHKlZGJSt58hslLWYTsLLlu1Xq0hUdJ8d/AFHleZsejBEq82B5hRlvdMbnRsdGlvN5kxUZOcmuNpPDBiqm1VcnARbhaxiHnsR0fwDFbVu7kmdFCQVzOV0Rq+yqJlWcMNC1Lh6IztlNzmeQQmR7Isg+/ZbWU5WvE2KvTOSRicpe9mGAUfNKthfXJGiViTvJqmyJ+OFKJ3WLPi4mKI4Vwppj4gzHw56t+CjirltFJEMxQ/2da8o3cWFKSDCqpezRa0eL0dTPXFles9E5Tz8/xIC4VGnuVulE6PWl6el9qBSDCXy6p+ILO7JlV0+Y6W5B8JVaoccbIZJWNnlSd2CySFuQI/qXkVKU2yN2IjRYvjowv1pe+Mvd937DZ1p7cxi5nxqdEQO8ZulOXgK3ad+eQSrF63IbYxfKn2W5g9pyZaU56wrc4SPGFWnVx8SsGO9zBtBn9pqEsM0rBEKGwIcNT5H74MdII1alRU8aQy6pS1Ai5zgoGFcDoKoND8Z0xs8ihkb1X/7yfQwymhcSYgcesx/YRYfQ8CW3sK/kz2VMjLmj86uT3MxhbvMnD7UlRLKnwQAanKp9loiYI5JbdbdN0q4BkH2ULuftFlEIm0RpA5HAJKHV0Rj98oP5dP4vO8YNAMm7/8JyeRmLmt/gsewlXOwUML2Y778j+/16jLbcDCgkEfw3CjVYK+XP0n+WPquI8aTBmnKs/j8cKn/32QRYrRET/+p+4hC8ObuwTJ+r/4oEsy50hkF8SqJxTuqAogBlqNNtiD8ibie4Azw2tgeQmHWP49Mw5PYfcht6RPK2ADkH7mAU0PWwhswGDZhnWpUOnqfgS6ehNVrIcp209LZr18+gyZQdqlvGE4aCSxYga0E1HD6qMplmy06GGTWEoS66mGsRUOu3V7NBFazlNCw0PHftccoC37NCrTftB9ZsapquRLYxUSk519M1IyW1Vqi1MtpHkdCZbcb8tmeIrVNg30vyFOlNIw62GtQbJZgt7ktd1mKYXlZUKxsOuArA0qdGgK93alokFbTR2mabv7/9m9dnGuLS+HPXS5UcAAAA=) format('woff2'); }
+:root {
+  --paper:#f4f7fa; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#d5dee8; --edge:#64748b; --blue:#0369a1; --blue-soft:#e0f2fe;
+  --mark:#fde68a; --ask:#b45309; --ask-soft:#fffbeb; --wrong:#9f1239; --done:#166534; --done-soft:#f0fdf4;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--paper); line-height:1.5; color-scheme:only light;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-size:17px; overflow-wrap:break-word; }
+button, textarea { font:inherit; color:inherit; } button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+a { color:var(--blue); text-underline-offset:3px; }
+header { max-width:1240px; margin:auto; padding:16px 20px; display:flex; align-items:center; gap:10px; }
+header svg { width:38px; height:38px; } header span { font:30px/1 Wordmark, cursive; }
+.languages { margin-left:auto; display:flex; border:1px solid var(--edge); border-radius:10px; overflow:hidden; background:var(--card); }
+.languages button { border:0; background:none; min-width:50px; min-height:44px; } .languages button[aria-pressed=true] { background:var(--ink); color:#fff; }
+main { max-width:1240px; margin:auto; padding:8px 20px 80px; }
+h1 { font-size:clamp(29px, 4.6vw, 44px); line-height:1.14; letter-spacing:-.02em; margin:18px 0 12px; max-width:22ch; text-wrap:balance; }
+h2 { font-size:23px; line-height:1.25; margin:0 0 10px; } h3 { font-size:18px; margin:0 0 8px; } p { margin:0 0 10px; }
+.lead { color:var(--muted); max-width:66ch; } .small { color:var(--muted); font-size:15px; }
+.work { margin-top:26px; } .reading { display:grid; gap:40px; min-width:0; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+.row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; } .row h2 { margin:0; flex:1; } .end { margin-top:20px; }
+.question { border-left:5px solid var(--ask); margin-top:14px; } .question.settled { border-left-color:var(--done); }
+.readings { list-style:none; margin:0 0 6px; padding:0; } .readings li { display:grid; grid-template-columns:5.2em 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+.readings b { font-weight:600; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.choices button { background:none; border:1px solid var(--edge); border-radius:10px; padding:9px 14px; min-height:44px; text-align:left; }
+.choices button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:#fff; }
+.own { display:block; margin-top:12px; } textarea { display:block; width:100%; margin-top:4px; border:1px solid var(--edge); border-radius:10px; padding:10px; background:#fff; }
+.link { background:none; border:0; padding:4px 0; color:var(--blue); text-decoration:underline; text-underline-offset:3px; } .quiet { color:var(--muted); }
+.list { list-style:none; margin:14px 0 0; padding:0; } .list li { border-top:1px solid var(--line); padding:12px 0; } .list p { margin:0; }
+.list s { text-decoration-color:var(--wrong); text-decoration-thickness:1.5px; } .why { color:var(--muted); }
+.report h3 { margin-top:18px; } .report ul { margin:0; padding-left:20px; } .report li { padding:4px 0; }
+.report .by { display:block; font-size:15px; color:var(--muted); } .report .by .link { margin-right:8px; }
+.report .gone > span:first-child { text-decoration:line-through; color:var(--muted); }
+.report .open { color:var(--ask); } .report.signed { border:2px solid var(--done); background:var(--done-soft); } .did { border-top:1px solid var(--line); margin-top:18px; }
+.main { background:var(--blue); color:#fff; border:0; border-radius:10px; padding:11px 20px; min-height:46px; font-weight:600; } .main:disabled { background:#cbd5e1; color:#334155; cursor:not-allowed; }
+.tabs { display:flex; gap:6px; margin:12px 0 14px; flex-wrap:wrap; } .tabs button { background:none; border:1px solid var(--line); border-radius:9px; padding:7px 13px; min-height:42px; }
+.tabs button[aria-pressed=true] { background:var(--blue-soft); border-color:var(--blue); }
+mark { background:var(--mark); color:inherit; padding:1px 4px; border-radius:4px; } .near { box-shadow:inset 0 -2px var(--ask); background:var(--ask-soft); }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:16px; }
+th { text-align:left; font-weight:400; color:var(--muted); } td, th { padding:6px 10px 6px 0; } .n { text-align:right; white-space:nowrap; }
+.test th { color:var(--ink); font-weight:600; border-top:1px solid var(--line); padding-top:10px; }
+.images { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-bottom:14px; } figure { margin:0; } figure svg { display:block; width:100%; border-radius:10px; background:#111827; max-height:330px; } figcaption { font-size:15px; color:var(--muted); margin-top:5px; }
+footer { margin-top:60px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); max-width:76ch; }
+.opener, .close { display:none; }
+@media (min-width:1000px) {
+  .work { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:28px; align-items:start; }
+  .chart { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+}
+@media (max-width:999px) {
+  body { padding-bottom:70px; } .opener { display:block; position:fixed; z-index:3; right:16px; bottom:16px; box-shadow:0 6px 20px rgba(15,23,42,.3); }
+  .chart:not(.open) { display:none; } .close { display:block; }
+  .chart.open { position:fixed; z-index:5; inset:auto 0 0; max-height:76vh; overflow:auto; border-radius:16px 16px 0 0; box-shadow:0 -10px 40px rgba(15,23,42,.3); }
+}
+@media (max-width:999px) and (prefers-reduced-motion:no-preference) { .chart.open { animation:up .2s ease-out; } @keyframes up { from { transform:translateY(20px); } } }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0284c7"/><path d="M7 24s6.5-11 17-11 17 11 17 11-6.5 11-17 11S7 24 7 24z" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="5.5" fill="#fff"/></svg>
+  <span>Curalith</span>
+  <div class="languages" role="group" aria-label="Language / Dil"><button type="button" data-language="tr">TR</button><button type="button" data-language="en">EN</button></div>
+</header>
+<main id="main"></main>
+<script type="module">
+__PROGRAM__
+</script>
+</body>
+</html>

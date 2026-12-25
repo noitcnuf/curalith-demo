@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curalith demo: where the models disagree, the physician decides</title>
+<meta name="description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:title" content="Curalith demo: where the models disagree, the physician decides">
+<meta property="og:description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:image" content="https://noitcnuf.github.io/curalith-demo/card.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230284c7'/%3E%3Cpath d='M7 24s6.5-11 17-11 17 11 17 11-6.5 11-17 11S7 24 7 24z' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='24' cy='24' r='5.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+/* The eight letters of the wordmark, cut from Dancing Script and renamed. Copyright 2016 The Dancing Script Project Authors,
+   https://github.com/googlefonts/DancingScript, SIL Open Font License 1.1. */
+@font-face { font-family:Wordmark; src:url(data:font/woff2;base64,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) format('woff2'); }
+:root {
+  --paper:#f4f7fa; --card:#fff; --ink:#0f172a; --muted:#475569; --line:#d5dee8; --edge:#64748b; --blue:#0369a1; --blue-soft:#e0f2fe;
+  --mark:#fde68a; --ask:#b45309; --ask-soft:#fffbeb; --wrong:#9f1239; --done:#166534; --done-soft:#f0fdf4;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--paper); line-height:1.5; color-scheme:only light;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-size:17px; overflow-wrap:break-word; }
+button, textarea { font:inherit; color:inherit; } button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+a { color:var(--blue); text-underline-offset:3px; }
+header { max-width:1240px; margin:auto; padding:16px 20px; display:flex; align-items:center; gap:10px; }
+header svg { width:38px; height:38px; } header span { font:30px/1 Wordmark, cursive; }
+.languages { margin-left:auto; display:flex; border:1px solid var(--edge); border-radius:10px; overflow:hidden; background:var(--card); }
+.languages button { border:0; background:none; min-width:50px; min-height:44px; } .languages button[aria-pressed=true] { background:var(--ink); color:#fff; }
+main { max-width:1240px; margin:auto; padding:8px 20px 80px; }
+h1 { font-size:clamp(29px, 4.6vw, 44px); line-height:1.14; letter-spacing:-.02em; margin:18px 0 12px; max-width:22ch; text-wrap:balance; }
+h2 { font-size:23px; line-height:1.25; margin:0 0 10px; } h3 { font-size:18px; margin:0 0 8px; } p { margin:0 0 10px; }
+.lead { color:var(--muted); max-width:66ch; } .small { color:var(--muted); font-size:15px; }
+.work { margin-top:26px; } .reading { display:grid; gap:40px; min-width:0; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+.row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; } .row h2 { margin:0; flex:1; } .end { margin-top:20px; }
+.question { border-left:5px solid var(--ask); margin-top:14px; } .question.settled { border-left-color:var(--done); }
+.readings { list-style:none; margin:0 0 6px; padding:0; } .readings li { display:grid; grid-template-columns:5.2em 1fr; gap:10px; padding:8px 0; border-top:1px solid var(--line); }
+.readings b { font-weight:600; }
+.choices { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.choices button { background:none; border:1px solid var(--edge); border-radius:10px; padding:9px 14px; min-height:44px; text-align:left; }
+.choices button[aria-pressed=true] { background:var(--blue); border-color:var(--blue); color:#fff; }
+.own { display:block; margin-top:12px; } textarea { display:block; width:100%; margin-top:4px; border:1px solid var(--edge); border-radius:10px; padding:10px; background:#fff; }
+.link { background:none; border:0; padding:4px 0; color:var(--blue); text-decoration:underline; text-underline-offset:3px; } .quiet { color:var(--muted); }
+.list { list-style:none; margin:14px 0 0; padding:0; } .list li { border-top:1px solid var(--line); padding:12px 0; } .list p { margin:0; }
+.list s { text-decoration-color:var(--wrong); text-decoration-thickness:1.5px; } .why { color:var(--muted); }
+.report h3 { margin-top:18px; } .report ul { margin:0; padding-left:20px; } .report li { padding:4px 0; }
+.report .by { display:block; font-size:15px; color:var(--muted); } .report .by .link { margin-right:8px; }
+.report .gone > span:first-child { text-decoration:line-through; color:var(--muted); }
+.report .open { color:var(--ask); } .report.signed { border:2px solid var(--done); background:var(--done-soft); } .did { border-top:1px solid var(--line); margin-top:18px; }
+.main { background:var(--blue); color:#fff; border:0; border-radius:10px; padding:11px 20px; min-height:46px; font-weight:600; } .main:disabled { background:#cbd5e1; color:#334155; cursor:not-allowed; }
+.tabs { display:flex; gap:6px; margin:12px 0 14px; flex-wrap:wrap; } .tabs button { background:none; border:1px solid var(--line); border-radius:9px; padding:7px 13px; min-height:42px; }
+.tabs button[aria-pressed=true] { background:var(--blue-soft); border-color:var(--blue); }
+mark { background:var(--mark); color:inherit; padding:1px 4px; border-radius:4px; } .near { box-shadow:inset 0 -2px var(--ask); background:var(--ask-soft); }
+.scroll { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:16px; }
+th { text-align:left; font-weight:400; color:var(--muted); } td, th { padding:6px 10px 6px 0; } .n { text-align:right; white-space:nowrap; }
+.test th { color:var(--ink); font-weight:600; border-top:1px solid var(--line); padding-top:10px; }
+.images { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:14px; margin-bottom:14px; } figure { margin:0; } figure svg { display:block; width:100%; border-radius:10px; background:#111827; max-height:330px; } figcaption { font-size:15px; color:var(--muted); margin-top:5px; }
+footer { margin-top:60px; border-top:1px solid var(--line); padding-top:20px; color:var(--muted); max-width:76ch; }
+.opener, .close { display:none; }
+@media (min-width:1000px) {
+  .work { display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); gap:28px; align-items:start; }
+  .chart { position:sticky; top:16px; max-height:calc(100vh - 32px); overflow:auto; }
+}
+@media (max-width:999px) {
+  body { padding-bottom:70px; } .opener { display:block; position:fixed; z-index:3; right:16px; bottom:16px; box-shadow:0 6px 20px rgba(15,23,42,.3); }
+  .chart:not(.open) { display:none; } .close { display:block; }
+  .chart.open { position:fixed; z-index:5; inset:auto 0 0; max-height:76vh; overflow:auto; border-radius:16px 16px 0 0; box-shadow:0 -10px 40px rgba(15,23,42,.3); }
+}
+@media (max-width:999px) and (prefers-reduced-motion:no-preference) { .chart.open { animation:up .2s ease-out; } @keyframes up { from { transform:translateY(20px); } } }
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0284c7"/><path d="M7 24s6.5-11 17-11 17 11 17 11-6.5 11-17 11S7 24 7 24z" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="24" cy="24" r="5.5" fill="#fff"/></svg>
+  <span>Curalith</span>
+  <div class="languages" role="group" aria-label="Language / Dil"><button type="button" data-language="tr">TR</button><button type="button" data-language="en">EN</button></div>
+</header>
+<main id="main"></main>
+<script type="module">
+/** An invented patient. No line here comes from a real one. */
+const record                = {
+  visits: ['2025-01-14', '2025-10-21', '2026-11-17'],
+  note: [
+    { id: 'n1', text: {
+      tr: '64 yaşında. Ocak 2025’te iki gözde primer açık açılı glokom tanısı kondu, damla başlandı.',
+      en: '64 years old. Primary open-angle glaucoma was diagnosed in both eyes in January 2025 and drops were started.' } },
+    { id: 'n2', text: {
+      tr: 'Son iki aydır damlayı haftada birkaç gün unuttuğunu söylüyor.',
+      en: 'Says that for the last two months the drops have been missed a few days a week.' } },
+    { id: 'n3', text: { tr: 'Ağrı, kızarıklık ya da ani görme kaybı yok.', en: 'No pain, redness or sudden loss of vision.' } },
+    { id: 'n4', text: { tr: 'Ailede glokom olup olmadığı bilinmiyor.', en: 'Whether there is glaucoma in the family is not known.' } },
+    { id: 'n5', text: {
+      tr: 'Tansiyon ilacı kullanıyor, adını hatırlamıyor.',
+      en: 'Takes a medicine for blood pressure but does not remember its name.' } },
+  ],
+  measurements: {
+    pressure: { right: [24, 17, 18], left: [23, 17, 22] },
+    fibres: { right: [88, 87, 86], left: [84, 80, 73] },
+    field: { right: [-0.8, -1.0, -0.9], left: [-2.1, -2.6, -4.4] },
+    signal: { right: [8, 8, 8], left: [8, 8, 6] },
+    acuity: { right: [1.0, 1.0, 1.0], left: [1.0, 1.0, 0.9] },
+  },
+  regions: { disc: { right: ['disc'], left: ['disc', 'margin'] }, field: { right: ['whole'], left: ['whole', 'upper'] } },
+};
+
+/** The last visual field, point by point: the departure from normal in dB, on the 24-2 grid (54 points, 6 degrees apart).
+ *  The left eye has the loss above fixation that goes with thinning of the lower nerve fibres. */
+const ROWS = [21, 15, 9, 3, -3, -9, -15, -21];
+const fieldPoints = (eye                  )                                                   => {
+  const toNose = eye === 'left' ? 1 : -1;                     // the nose is on the right of a left eye's field, as printed
+  const points = ROWS.flatMap(y => {
+    const reach = { 21: 9, 15: 15, 9: 21, 3: 21 }[Math.abs(y)] ;
+    const xs = Array.from({ length: (reach + 3) / 3 }, (_, i) => -reach + 6 * i);
+    if (Math.abs(y) === 3) xs.push(27);
+    return xs.map(x => ({ x: x * toNose, y, along: x }));
+  });
+  return points.map(({ x, y, along }) => {
+    if (along === -15 && Math.abs(y) === 3) return { x, y, value: null };          // the blind spot
+    const ripple = ((Math.abs(x * 7 + y * 13) % 5) - 2) * 0.4;
+    if (eye === 'right') return { x, y, value: round1(-0.9 + ripple) };
+    const arc = y > 0 && y < 21 && along > -12 ? (along > 0 ? -11.8 : -6.3) : 0;
+    return { x, y, value: round1(-1.2 + ripple + arc * (y === 3 ? 0.8 : 1)) };
+  });
+};
+const round1 = (n        )         => Math.round(n * 10) / 10 + 0;
+
+/** What three models might say about the record. Written for this demo with Claude; no model runs here. Four of them are
+ *  wrong on purpose, in ways a fluent sentence hides: an old value, the other eye, a family history nobody recorded. */
+const readings            = [
+  { model: 'A', topic: 'pressure', position: 'raised',
+    text: { tr: 'Sol göz basıncı 22 mmHg’ye çıkmış.', en: 'Pressure in the left eye has risen to 22 mmHg.' },
+    sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 22 }] },
+  { model: 'B', topic: 'pressure', position: 'controlled',
+    text: { tr: 'Sol göz basıncı 17 mmHg, kontrol altında.', en: 'Pressure in the left eye is 17 mmHg and under control.' },
+    sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 17 }] },
+  { model: 'C', topic: 'pressure', position: 'controlled',
+    text: { tr: 'Basınç solda 17 mmHg; tedavi yeterli görünüyor.', en: 'Left pressure is 17 mmHg; treatment looks sufficient.' },
+    sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 17 }] },
+
+  { model: 'A', topic: 'fibres', position: 'left-thinner',
+    text: { tr: 'Sol gözde sinir lifi tabakası 73 µm’ye incelmiş.', en: 'The nerve fibre layer of the left eye has thinned to 73 µm.' },
+    sources: [{ kind: 'cell', test: 'fibres', eye: 'left', visit: 2, value: 73 }] },
+  { model: 'B', topic: 'fibres', position: 'left-thinner',
+    text: { tr: 'Sinir lifi kalınlığı solda 73 µm, önceki ölçümden ince.', en: 'Nerve fibre thickness is 73 µm on the left, thinner than before.' },
+    sources: [{ kind: 'cell', test: 'fibres', eye: 'left', visit: 2, value: 73 }] },
+  { model: 'C', topic: 'fibres', position: 'right-thinner',
+    text: { tr: 'Sağ gözde sinir lifi tabakası 73 µm’ye incelmiş.', en: 'The nerve fibre layer of the right eye has thinned to 73 µm.' },
+    sources: [{ kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 73 }] },
+
+  { model: 'A', topic: 'haemorrhage', position: 'present',
+    text: { tr: 'Sol diskin alt dış kenarında küçük bir kanama var.', en: 'There is a small haemorrhage at the lower outer margin of the left disc.' },
+    sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
+  { model: 'B', topic: 'haemorrhage', position: 'absent',
+    text: { tr: 'Kanama yok; sol diskin kenarındaki koyu çizgi ince bir damar.', en: 'No haemorrhage; the dark line at the margin of the left disc is a small vessel.' },
+    sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
+  { model: 'C', topic: 'haemorrhage', position: 'unclear',
+    text: { tr: 'Sol diskin kenarındaki koyu çizginin ne olduğu bu görüntüden anlaşılmıyor.', en: 'This image does not show what the dark line at the margin of the left disc is.' },
+    sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
+
+  { model: 'A', topic: 'field', position: 'progressed',
+    text: { tr: 'Sol görme alanı −4,4 dB’ye gerilemiş; glokom ilerliyor.', en: 'The left visual field has fallen to −4.4 dB; the glaucoma is progressing.' },
+    sources: [{ kind: 'cell', test: 'field', eye: 'left', visit: 2, value: -4.4 }, { kind: 'image', image: 'field', eye: 'left', region: 'upper' }] },
+  { model: 'B', topic: 'field', position: 'unconfirmed',
+    text: { tr: 'Sol görme alanı −4,4 dB, ama düşüş tek testte görüldü; ilerleme demek için erken.', en: 'The left visual field is at −4.4 dB, but the fall was seen in a single test; it is too early to call it progression.' },
+    sources: [{ kind: 'cell', test: 'field', eye: 'left', visit: 2, value: -4.4 }] },
+  { model: 'C', topic: 'field', position: 'progressed',
+    text: { tr: 'Solda üst görme alanında belirgin kayıp var, ilerleme ile uyumlu.', en: 'There is clear loss in the upper field of the left eye, consistent with progression.' },
+    sources: [{ kind: 'image', image: 'field', eye: 'left', region: 'upper' }] },
+
+  { model: 'A', topic: 'drops', position: 'missed',
+    text: { tr: 'Hasta son dönemde damlayı düzenli kullanmıyor.', en: 'The patient has not been using the drops regularly of late.' },
+    sources: [{ kind: 'note', id: 'n2', quote: { tr: 'damlayı haftada birkaç gün unuttuğunu', en: 'missed a few days a week' } }] },
+  { model: 'C', topic: 'drops', position: 'missed',
+    text: { tr: 'Damla kullanımı aksıyor.', en: 'Doses of the drops are being missed.' },
+    sources: [{ kind: 'note', id: 'n2', quote: { tr: 'haftada birkaç gün unuttuğunu', en: 'missed a few days a week' } }] },
+
+  { model: 'C', topic: 'family', position: 'positive',
+    text: { tr: 'Annesinde glokom öyküsü var.', en: 'There is a history of glaucoma in the mother.' },
+    sources: [{ kind: 'note', id: 'n4', quote: { tr: 'annesinde glokom', en: 'glaucoma in the mother' } }] },
+
+  { model: 'A', topic: 'right-eye', position: 'stable',
+    text: { tr: 'Sağ göz durağan: basınç 18 mmHg, sinir lifi 86 µm.', en: 'The right eye is stable: pressure 18 mmHg, nerve fibre layer 86 µm.' },
+    sources: [{ kind: 'cell', test: 'pressure', eye: 'right', visit: 2, value: 18 }, { kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 86 }] },
+  { model: 'B', topic: 'right-eye', position: 'stable',
+    text: { tr: 'Sağ gözde anlamlı bir değişiklik yok.', en: 'No meaningful change in the right eye.' },
+    sources: [{ kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 86 }] },
+
+  { model: 'B', topic: 'signal', position: 'weak',
+    text: { tr: 'Sol OCT’nin sinyal gücü 6, öncekinde 8’di; zayıf sinyal tabakayı olduğundan ince gösterebilir.', en: 'Signal strength of the left OCT scan is 6, down from 8; a weak signal can make the layer look thinner than it is.' },
+    sources: [{ kind: 'cell', test: 'signal', eye: 'left', visit: 2, value: 6 }, { kind: 'cell', test: 'signal', eye: 'left', visit: 1, value: 8 }] },
+];
+
+const topics                       = {
+  haemorrhage: { tr: 'Sol diskte kanama var mı?', en: 'Is there a haemorrhage at the left disc?' },
+  field: { tr: 'Sol görme alanındaki kayıp ilerleme mi?', en: 'Is the loss in the left visual field progression?' },
+  pressure: { tr: 'Sol göz basıncı', en: 'Pressure in the left eye' },
+  fibres: { tr: 'Sinir lifi kalınlığı', en: 'Nerve fibre thickness' },
+  drops: { tr: 'Damla kullanımı', en: 'Use of the drops' },
+  family: { tr: 'Aile öyküsü', en: 'Family history' },
+  'right-eye': { tr: 'Sağ göz', en: 'Right eye' },
+  signal: { tr: 'Sol OCT’nin kalitesi', en: 'Quality of the left OCT scan' },
+};
+
+/** What the report says, and which test it asks for, once the physician has settled a question. */
+const outcomes                                                                            = {
+  haemorrhage: {
+    present: { choice: { tr: 'Kanama var', en: 'There is a haemorrhage' },
+      line: { tr: 'Sol diskin alt dış kenarında küçük bir kanama var.', en: 'There is a small haemorrhage at the lower outer margin of the left disc.' } },
+    absent: { choice: { tr: 'Kanama yok, damar', en: 'No haemorrhage, a vessel' },
+      line: { tr: 'Sol diskte kanama görülmedi; kenardaki koyu çizgi damar olarak değerlendirildi.', en: 'No haemorrhage was seen at the left disc; the dark line at its margin was judged to be a vessel.' } },
+    unclear: { choice: { tr: 'Bu görüntüyle karar verilemez', en: 'This image cannot settle it' },
+      line: { tr: 'Sol diskin kenarındaki koyu çizginin kanama olup olmadığına bu görüntüyle karar verilemedi.', en: 'This image could not settle whether the dark line at the margin of the left disc is a haemorrhage.' },
+      test: { tr: 'Sol disk fotoğrafının yinelenmesi', en: 'Repeat the photograph of the left disc' } },
+  },
+  field: {
+    progressed: { choice: { tr: 'İlerleme var', en: 'It is progression' },
+      line: { tr: 'Sol görme alanındaki kayıp ilerleme olarak değerlendirildi.', en: 'The loss in the left visual field was judged to be progression.' } },
+    unconfirmed: { choice: { tr: 'Henüz doğrulanmadı', en: 'Not confirmed yet' },
+      line: { tr: 'Sol görme alanında düşüş var, ilerleme henüz doğrulanmadı.', en: 'The left visual field has fallen; progression is not confirmed yet.' },
+      test: { tr: 'Sol görme alanı testinin yinelenmesi', en: 'Repeat the visual field test of the left eye' } },
+  },
+};
+
+const LANGUAGES             = ['tr', 'en'];
+
+/** Every number a sentence states, in either language's notation: 4,4 and 4.4, with a minus sign or without. */
+const numbersIn = (sentence        )           =>
+  [...sentence.matchAll(/[−-]?\d+(?:[.,]\d+)?/g)].map(m => Number(m[0].replace('−', '-').replace(',', '.')));
+
+
+
+/** What a finding must pass before anyone reads it. Each rule asks the record, never another model. */
+const rules                                = {
+  has_source: f => (f.sources.length ? [] : [{ rule: 'has_source' }]),
+
+  quote_in_note: (f, r) => f.sources.flatMap((s)            => {
+    if (s.kind !== 'note') return [];
+    const sentence = r.note.find(n => n.id === s.id)?.text;
+    return sentence && LANGUAGES.every(l => s.quote[l] && sentence[l].includes(s.quote[l])) ? [] : [{ rule: 'quote_in_note', id: s.id }];
+  }),
+
+  value_in_cell: (f, r) => f.sources.flatMap((s)            => {
+    if (s.kind !== 'cell') return [];
+    const recorded = r.measurements[s.test][s.eye][s.visit] ;
+    if (recorded === s.value) return [];
+    const foundAt = (['right', 'left']         ).flatMap(eye =>
+      r.measurements[s.test][eye].flatMap((v, visit) => (v === s.value ? [{ eye, visit }] : [])));
+    return [{ rule: 'value_in_cell', claimed: s.value, recorded, test: s.test, eye: s.eye, visit: s.visit, foundAt }];
+  }),
+
+  region_on_image: (f, r) => f.sources.flatMap((s)            =>
+    (s.kind === 'image' && !r.regions[s.image][s.eye].includes(s.region) ? [{ rule: 'region_on_image' }] : [])),
+
+  no_loose_number: f => {
+    const known = f.sources.flatMap(s => (s.kind === 'cell' ? [s.value] : []));
+    const loose = new Set(LANGUAGES.flatMap(l => numbersIn(f.text[l])).filter(n => !known.includes(n)));
+    return [...loose].map(number => ({ rule: 'no_loose_number', number }));
+  },
+};
+
+const problemsOf = (f         , r                = record, using = rules)            =>
+  Object.values(using).flatMap(rule => rule(f, r));
+
+/** The findings the record bears out, by topic, and the ones it does not. A finding that fails is out before the models
+ *  are compared, so two models with the same mistake do not outvote the one that read the record. */
+function compare(findings            = readings, r                = record, using = rules) {
+  const refused                                              = [];
+  const byTopic = new Map                   ();
+  for (const f of findings) {
+    const problems = problemsOf(f, r, using);
+    if (problems.length) refused.push({ finding: f, problems });
+    else byTopic.set(f.topic, [...(byTopic.get(f.topic) ?? []), f]);
+  }
+  const groups = [...byTopic].map(([topic, list])        => ({
+    topic, findings: list,
+    state: new Set(list.map(f => f.position)).size > 1 ? 'differ' : new Set(list.map(f => f.model)).size > 1 ? 'agree' : 'single',
+  }));
+  return { groups, refused };
+}
+
+/** Change of one measurement in one eye. Plain arithmetic on the record: no model supplies these numbers. */
+function change(test      , eye     , r                = record) {
+  const values = r.measurements[test][eye], years = r.visits.map(d => (Date.parse(d) - Date.parse(r.visits[0] )) / (365.25 * 864e5));
+  const mean = (list          ) => list.reduce((a, b) => a + b, 0) / list.length;
+  const t = mean(years), v = mean(values);
+  const perYear = years.reduce((sum, x, i) => sum + (x - t) * (values[i]  - v), 0) / years.reduce((sum, x) => sum + (x - t) ** 2, 0);
+  const tidy = (n        ) => Math.round(n * 10) / 10 + 0;
+  return { first: values[0] , last: values.at(-1) , since_first: tidy(values.at(-1)  - values[0] ), since_previous: tidy(values.at(-1)  - values.at(-2) ), per_year: tidy(perYear) };
+}
+
+const say = (n        , language          , decimals = 0)         =>
+  n.toLocaleString(language === 'tr' ? 'tr-TR' : 'en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: 1 }).replace('-', '−');
+
+const cells = (test      , eye     , visits          )           =>
+  visits.map(visit => ({ kind: 'cell', test, eye, visit, value: record.measurements[test][eye][visit]  }));
+const both = (make                         )       => ({ tr: make('tr'), en: make('en') });
+
+const isSettled = (topic        , decisions           )          => {
+  const d = decisions[topic];
+  return d !== undefined && ('own' in d ? d.own.trim() !== '' : d.position in (outcomes[topic] ?? {}));
+};
+
+/** The questions the models disagree on and the physician has not settled. */
+const openQuestions = (decisions           , groups          = compare().groups)           =>
+  groups.filter(g => g.state === 'differ' && !isSettled(g.topic, decisions)).map(g => g.topic);
+
+/** The draft: measurements and calculations, what the models agree on, what the physician decided, what nobody knows. */
+function draft(decisions           , removed                      = new Set())            {
+  const { groups } = compare();
+  const pressure = change('pressure', 'left'), fibres = change('fibres', 'left'), field = change('field', 'left');
+  const measured         = [
+    { id: 'm-pressure', from: 'calculation', sources: cells('pressure', 'left', [1, 2]), text: both(l => l === 'tr'
+      ? `Sol göz basıncı ${pressure.last} mmHg, önceki muayeneye göre ${pressure.since_previous} mmHg yüksek.`
+      : `Pressure in the left eye is ${pressure.last} mmHg, ${pressure.since_previous} mmHg above the previous visit.`) },
+    { id: 'm-fibres', from: 'calculation', sources: cells('fibres', 'left', [0, 1, 2]), text: both(l => l === 'tr'
+      ? `Sol sinir lifi tabakası ilk muayeneden beri ${-fibres.since_first} µm inceldi, yılda yaklaşık ${say(-fibres.per_year, l)} µm.`
+      : `The left nerve fibre layer has thinned by ${-fibres.since_first} µm since the first visit, about ${say(-fibres.per_year, l)} µm a year.`) },
+    { id: 'm-field', from: 'calculation', sources: cells('field', 'left', [0, 1, 2]), text: both(l => l === 'tr'
+      ? `Sol görme alanı ortalaması ilk muayeneden beri ${say(-field.since_first, l)} dB düştü.`
+      : `The mean of the left visual field has fallen by ${say(-field.since_first, l)} dB since the first visit.`) },
+  ];
+  const assessment         = [], tests         = [];
+  for (const g of groups) {
+    if (['pressure', 'fibres'].includes(g.topic) && g.state !== 'differ') continue;      // the calculation above says it already
+    const sources = g.findings.flatMap(f => f.sources);
+    if (g.state !== 'differ') {
+      assessment.push({ id: `a-${g.topic}`, from: 'models', models: g.findings.map(f => f.model), text: g.findings[0] .text, sources: g.findings[0] .sources });
+      continue;
+    }
+    const d = decisions[g.topic];
+    if (!isSettled(g.topic, decisions) || !d) continue;
+    if ('own' in d) { assessment.push({ id: `a-${g.topic}`, from: 'physician', text: both(() => d.own.trim()), sources }); continue; }
+    const outcome = outcomes[g.topic] [d.position] ;
+    assessment.push({ id: `a-${g.topic}`, from: 'physician', text: outcome.line, sources, models: g.findings.filter(f => f.position === d.position).map(f => f.model) });
+    if (outcome.test) tests.push({ id: `t-${g.topic}`, from: 'physician', text: outcome.test, sources });
+    if (g.topic === 'haemorrhage' && d.position === 'present') assessment.push({
+      id: 'l-haemorrhage', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8714862/', sources: [],
+      text: { tr: 'Disk kanaması, glokomun ilerlemesi için bilinen bir risk etkenidir.', en: 'A disc haemorrhage is a known risk factor for progression of glaucoma.' } });
+  }
+  assessment.push({ id: 'l-fibres', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7375168/', sources: [],
+    text: { tr: 'İki ölçüm arasında 5 µm ya da daha çok incelme, tek başına ilerlemeyi göstermez.', en: 'Thinning of 5 µm or more between two measurements does not show progression by itself.' } });
+  if (groups.some(g => g.topic === 'signal')) tests.push({ id: 't-signal', from: 'models', models: ['B'], sources: cells('signal', 'left', [1, 2]),
+    text: { tr: 'Sol OCT’nin daha güçlü sinyalle yinelenmesi', en: 'Repeat the left OCT scan with a stronger signal' } });
+  const unknown         = [
+    { id: 'u-family', from: 'record', text: { tr: 'Ailede glokom olup olmadığı', en: 'Whether there is glaucoma in the family' }, sources: [{ kind: 'note', id: 'n4', quote: record.note[3] .text }] },
+    { id: 'u-medicine', from: 'record', text: { tr: 'Tansiyon ilacının adı', en: 'The name of the blood pressure medicine' }, sources: [{ kind: 'note', id: 'n5', quote: record.note[4] .text }] },
+  ];
+  return ([{ id: 'measured', lines: measured }, { id: 'assessment', lines: assessment }, { id: 'tests', lines: tests }, { id: 'unknown', lines: unknown }]             )
+    .map(s => ({ ...s, lines: s.lines.filter(x => !removed.has(x.id)) }));
+}
+
+/** The signed report. While a disagreement is open there is nothing to sign: it is neither averaged nor put to a vote. */
+function sign(decisions           , removed                      = new Set()) {
+  const open = openQuestions(decisions);
+  if (open.length) throw new Error(`open: ${open.join(', ')}`);
+  return { sections: draft(decisions, removed), decisions: structuredClone(decisions), removed: [...removed] };
+}
+
+const T = {
+  tr: {
+    title: 'Curalith demo: modellerin çeliştiği yerde hekim karar verir',
+    h1: 'Modellerin çeliştiği yerde hekim karar verir',
+    lead: (refused        , open        ) => `Uydurma bir glokom hastasının kaydını üç model ayrı ayrı okudu. Kayda uymayan ${refused} bulgu elendi. Modellerin çeliştiği ${open} soruda karar sizin.`,
+    chart: 'Hasta kaydı', note: 'Not', cells: 'Ölçümler', images: 'Görüntüler', right: 'Sağ', left: 'Sol', eye: { right: 'sağ göz', left: 'sol göz' },
+    disc: 'Göz dibi', field: 'Görme alanı, son test', drawn: 'Çizimdir, gerçek görüntü değil.', close: 'Kapat', openChart: 'Hasta kaydını aç',
+    decide: 'Karar bekleyen sorular', holds: (m        ) => `Model ${m}`, own: 'Kendi yorumumu yazacağım', ownLabel: 'Yorumunuz',
+    out: 'Kayda uymayan bulgular', outLead: 'Bunlar modeller karşılaştırılmadan önce elendi. İki model basınçta aynı yanlışı yaptı; oylama olsaydı yanlış olan kazanırdı.',
+    draft: 'Rapor taslağı', draftLead: 'Kararlarınızla birlikte değişir. Hesapları modeller değil, ayrı bir kod yapar. Bu taslak tedavi önermez.',
+    sections: { measured: 'Ölçümler ve hesaplar', assessment: 'Değerlendirme', tests: 'Yinelenmesi gereken incelemeler', unknown: 'Kayıtta olmayan bilgiler' },
+    from: { calculation: 'hesap', models: 'model', physician: 'hekim kararı', literature: 'yayın', record: 'kayıt' },
+    waiting: (n        ) => `${n} soru karar bekliyor`, remove: 'Çıkar', restore: 'Geri al', removed: 'Rapordan çıkarıldı',
+    sign: 'Raporu onayla', cannot: 'Karar bekleyen soru varken rapor onaylanamaz.', signed: 'Rapor onaylandı', reopen: 'Yeniden aç',
+    log: 'Hekimin yaptıkları', see: { note: 'Nota bak', cell: 'Ölçüme bak', image: 'Görüntüye bak' }, paper: 'Yayını aç',
+    foot: 'Uydurma bir hasta. Tıbbi cihaz değildir, hasta bakımında kullanılamaz; tıbbi içeriği bir hekim gözden geçirmedi. Modellerin yazdıkları Claude ile hazırlandı, burada canlı bir model çalışmıyor. Bu sayfa Curalith’in kodu değil, çalışma biçimini gösteren küçük bir örnek.',
+    code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn', product: 'curalith.com',
+  },
+  en: {
+    title: 'Curalith demo: where the models disagree, the physician decides',
+    h1: 'Where the models disagree, the physician decides',
+    lead: (refused        , open        ) => `Three models each read the record of an invented glaucoma patient. ${refused} findings that the record does not bear out were dropped. On ${open} questions the models disagree, and the decision is yours.`,
+    chart: 'Patient record', note: 'Note', cells: 'Measurements', images: 'Images', right: 'Right', left: 'Left', eye: { right: 'right eye', left: 'left eye' },
+    disc: 'Back of the eye', field: 'Visual field, last test', drawn: 'A drawing, not a real image.', close: 'Close', openChart: 'Open the patient record',
+    decide: 'Questions waiting for a decision', holds: (m        ) => `Model ${m}`, own: 'I will write my own reading', ownLabel: 'Your reading',
+    out: 'Findings the record does not bear out', outLead: 'These were dropped before the models were compared. Two models made the same mistake about the pressure; in a vote, the mistake would have won.',
+    draft: 'Draft report', draftLead: 'It changes with your decisions. The calculations are done by separate code, not by the models. This draft does not suggest treatment.',
+    sections: { measured: 'Measurements and calculations', assessment: 'Assessment', tests: 'Tests to repeat', unknown: 'Not in the record' },
+    from: { calculation: 'calculated', models: 'model', physician: 'physician’s decision', literature: 'paper', record: 'record' },
+    waiting: (n        ) => (n === 1 ? '1 question is waiting for a decision' : `${n} questions are waiting for a decision`), remove: 'Remove', restore: 'Put back', removed: 'Removed from the report',
+    sign: 'Sign the report', cannot: 'The report cannot be signed while a question is waiting.', signed: 'The report is signed', reopen: 'Reopen',
+    log: 'What the physician did', see: { note: 'See the note', cell: 'See the measurement', image: 'See the image' }, paper: 'Open the paper',
+    foot: 'The patient is invented. This is not a medical device and must not be used in care; no physician has reviewed its medical content. The models’ findings were written with Claude and no model runs here. This page is not Curalith’s code but a small example of how it works.',
+    code: 'Code and tests', who: 'Neşet Özeren on LinkedIn', product: 'curalith.com',
+  },
+};
+const TESTS                                             = {
+  pressure: { name: { tr: 'Göz basıncı', en: 'Eye pressure' }, unit: 'mmHg' },
+  fibres: { name: { tr: 'Sinir lifi kalınlığı', en: 'Nerve fibre thickness' }, unit: 'µm' },
+  field: { name: { tr: 'Görme alanı ortalaması', en: 'Mean of the visual field' }, unit: 'dB' },
+  signal: { name: { tr: 'OCT sinyal gücü', en: 'OCT signal strength' }, unit: '/ 10' },
+  acuity: { name: { tr: 'Görme keskinliği', en: 'Visual acuity' }, unit: '' },
+};
+const EYES        = ['right', 'left'];
+
+const { groups, refused } = compare();
+const questions = groups.filter(g => g.state === 'differ');
+const state = {
+  language: ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en')            ,
+  decisions: {}             , removed: new Set        (), signed: false, sources: []            , tab: 'image'                             , chartOpen: false,
+};
+try { const saved = localStorage.getItem('curalith-demo-language'); if (saved === 'tr' || saved === 'en') state.language = saved; } catch { /* only a convenience */ }
+const asked = new URLSearchParams(location.search).get('lang'); if (asked === 'tr' || asked === 'en') state.language = asked;
+const t = () => T[state.language];
+
+
+
+const make = (space               ) => (tag        , set       = {}, ...children                     )              => {
+  const node = (space ? document.createElementNS(space, tag) : document.createElement(tag))               ;
+  for (const [k, v] of Object.entries(set)) {
+    if (k.startsWith('on')) node.addEventListener(k.slice(2), v                 );
+    else if (k.startsWith('aria-') || (v !== false && v != null && v !== true)) node.setAttribute(k, String(v));
+    else if (v === true) node.setAttribute(k, '');
+  }
+  node.append(...children.flat().filter((c)                     => c !== null && c !== undefined && c !== false));
+  return node;
+};
+const el = make(null), svg = make('http://www.w3.org/2000/svg');
+const day = (d        ) => new Date(`${d}T12:00:00Z`).toLocaleDateString(state.language === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const month = (d        ) => new Date(`${d}T12:00:00Z`).toLocaleDateString(state.language === 'tr' ? 'tr-TR' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const show = (n        , test      ) => say(n, state.language, test === 'acuity' || test === 'field' ? 1 : 0);
+
+/* --- the record ------------------------------------------------------------------------------------------------------ */
+const pointed = (test                        ) => state.sources.some(test);
+
+function noteView()              {
+  return el('div', {}, record.note.map(({ id, text }) => {
+    const source = state.sources.find(s => s.kind === 'note' && s.id === id), sentence = text[state.language];
+    const quote = source?.kind === 'note' ? source.quote[state.language] : '', at = quote ? sentence.indexOf(quote) : -1;
+    if (at < 0) return el('p', { class: source ? 'near' : false }, sentence);          // the quote is not there: the sentence it was said to be in
+    return el('p', {}, sentence.slice(0, at), el('mark', {}, quote), sentence.slice(at + quote.length));
+  }));
+}
+function cellView()              {
+  return el('div', { class: 'scroll' }, el('table', {},
+    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }), record.visits.map(v => el('th', { scope: 'col', class: 'n' }, month(v))))),
+    el('tbody', {}, (Object.keys(TESTS)          ).flatMap(test => [
+      el('tr', { class: 'test' }, el('th', { colspan: 4, scope: 'colgroup' }, `${TESTS[test].name[state.language]}${TESTS[test].unit ? `, ${TESTS[test].unit}` : ''}`)),
+      ...EYES.map(eye => el('tr', {}, el('th', { scope: 'row' }, t()[eye]), record.measurements[test][eye].map((value, visit) => {
+        const on = pointed(s => s.kind === 'cell' && s.test === test && s.eye === eye && s.visit === visit);
+        return el('td', { class: 'n' }, on ? el('mark', {}, show(value, test)) : show(value, test));
+      }))),
+    ]))));
+}
+/** The back of an eye, drawn: the disc lies towards the nose, so the left eye mirrors the right. */
+function discView(eye     )              {
+  const m = eye === 'left' ? 1 : -1, x = (n        ) => 100 + m * (n - 100);         // drawn for the left eye: the disc at the left
+  const vessel = (d                    , w        , colour        ) => svg('path', { d: `M${d.map(([a, b]) => `${x(a).toFixed(1)} ${b}`).join(' L')}`, fill: 'none', stroke: colour, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const curve = (from                  , bend                  , to                  )                     =>
+    Array.from({ length: 19 }, (_, i) => { const k = i / 18, q = 1 - k; return [q * q * from[0] + 2 * q * k * bend[0] + k * k * to[0], +(q * q * from[1] + 2 * q * k * bend[1] + k * k * to[1]).toFixed(1)]; });
+  const vein = '#7c1d1a', artery = '#b23a2a';
+  const on = pointed(s => s.kind === 'image' && s.image === 'disc' && s.eye === eye && s.region === 'margin');
+  return svg('svg', { viewBox: on ? '48 84 56 56' : '0 0 200 200', role: 'img', 'aria-label': `${t().disc}, ${t().eye[eye]}` },
+    svg('defs', {}, svg('radialGradient', { id: `ground-${eye}`, cx: '50%', cy: '50%', r: '55%' }, svg('stop', { offset: '0%', 'stop-color': '#d8713b' }), svg('stop', { offset: '70%', 'stop-color': '#bd5428' }), svg('stop', { offset: '100%', 'stop-color': '#7a2f16' })),
+      svg('linearGradient', { id: 'thinned' }, svg('stop', { offset: '0%', 'stop-color': '#8a3617', 'stop-opacity': .6 }), svg('stop', { offset: '100%', 'stop-color': '#8a3617', 'stop-opacity': 0 })),
+      svg('radialGradient', { id: `macula-${eye}` }, svg('stop', { offset: '0%', 'stop-color': '#7d2f14', 'stop-opacity': .75 }), svg('stop', { offset: '100%', 'stop-color': '#7d2f14', 'stop-opacity': 0 }))),
+    svg('circle', { cx: 100, cy: 100, r: 97, fill: `url(#ground-${eye})` }),
+    svg('circle', { cx: x(138), cy: 104, r: 24, fill: `url(#macula-${eye})` }),
+    eye === 'left' && svg('path', { d: 'M78 112 Q104 142 150 150 L146 160 Q98 152 74 116 Z', fill: 'url(#thinned)' }),        // the thinned nerve fibres
+    svg('ellipse', { cx: x(66), cy: 100, rx: 16, ry: 18, fill: '#f3c58e' }),
+    svg('ellipse', { cx: x(eye === 'left' ? 67.5 : 66), cy: eye === 'left' ? 102.5 : 100, rx: eye === 'left' ? 10.5 : 7.5, ry: eye === 'left' ? 13 : 8.5, fill: '#fdebcb' }),
+    vessel(curve([64, 97], [66, 40], [150, 34]), 2.6, vein), vessel(curve([66, 98], [74, 50], [160, 52]), 1.7, artery),
+    vessel(curve([64, 103], [66, 162], [148, 168]), 2.6, vein), vessel(curve([66, 102], [78, 152], [162, 146]), 1.7, artery),
+    vessel(curve([62, 98], [48, 74], [18, 62]), 1.6, vein), vessel(curve([62, 103], [46, 128], [20, 142]), 1.6, vein),
+    vessel(curve([69, 101], [90, 112], [116, 120]), .9, artery), vessel(curve([69, 98], [92, 88], [118, 82]), .9, artery),
+    eye === 'left' && svg('path', { d: 'M75.4 110.2 Q78.4 113.4 79.6 118.6 Q76.6 115.6 73.8 112 Z', fill: '#8c1f1a' }),                    // the line in question
+    on && svg('circle', { cx: 76.8, cy: 114.4, r: 8, fill: 'none', stroke: '#fde68a', 'stroke-width': .7, 'stroke-dasharray': '2 1.5' }));
+}
+function fieldView(eye     )              {
+  const on = pointed(s => s.kind === 'image' && s.image === 'field' && s.eye === eye && s.region === 'upper');
+  const shade = (v        ) => { const k = Math.min(1, Math.max(0, -v / 14)); const c = Math.round(236 - 200 * k); return `rgb(${c},${c},${Math.min(255, c + 6)})`; };
+  return svg('svg', { viewBox: '-33 -27 66 54', role: 'img', 'aria-label': `${t().field}, ${t().eye[eye]}` },
+    fieldPoints(eye).map(p => svg('rect', { x: p.x - 2.8, y: -p.y - 2.8, width: 5.6, height: 5.6, fill: p.value === null ? '#111827' : shade(p.value) })),
+    on && svg('rect', { x: -10, y: -18.4, width: 40.4, height: 18.2, fill: 'none', stroke: '#f59e0b', 'stroke-width': 1.1 }));
+}
+function imageView()              {
+  const zoomed = pointed(s => s.kind === 'image' && s.image === 'disc');
+  const one = (draw                         , name        , eyes       ) => el('div', { class: 'images' }, eyes.map(eye => el('figure', {}, draw(eye), el('figcaption', {}, `${name}, ${t().eye[eye]}`))));
+  return el('div', {}, one(discView, t().disc, zoomed ? ['left'] : EYES), !zoomed && one(fieldView, t().field, EYES), el('p', { class: 'small' }, t().drawn));
+}
+function chart()              {
+  const tabs = { note: t().note, cell: t().cells, image: t().images };
+  return el('aside', { class: `card chart${state.chartOpen ? ' open' : ''}`, 'aria-label': t().chart },
+    el('div', { class: 'row' }, el('h2', {}, t().chart), el('button', { type: 'button', class: 'link close', onclick: () => { state.chartOpen = false; render(); } }, t().close)),
+    el('div', { class: 'tabs', role: 'group', 'aria-label': t().chart }, (['note', 'cell', 'image']         ).map(k =>
+      el('button', { type: 'button', 'aria-pressed': k === state.tab, onclick: () => { state.tab = k; state.sources = []; render(); } }, tabs[k]))),
+    state.tab === 'note' ? noteView() : state.tab === 'cell' ? cellView() : imageView());
+}
+
+/* --- the findings ---------------------------------------------------------------------------------------------------- */
+const see = (sources          ) => sources.length > 0 && el('button', { type: 'button', class: 'link', 'data-see': JSON.stringify(sources), onclick: () => {
+  state.sources = sources; state.tab = sources[0] .kind; state.chartOpen = true; render();
+} }, t().see[sources[0] .kind]);
+const names = (models          ) => (models.length === 1 ? t().holds(models[0] ) : `Model ${models.slice(0, -1).join(', ')} ${state.language === 'tr' ? 've' : 'and'} ${models.at(-1)}`);
+const settle = (topic        , d          ) => { state.decisions[topic] = d; state.signed = false; render(); };
+
+function question(g       )              {
+  const chosen = state.decisions[g.topic], own = chosen && 'own' in chosen;
+  const positions = [...new Set(g.findings.map(f => f.position))];
+  return el('article', { class: `card question${openQuestions(state.decisions).includes(g.topic) ? '' : ' settled'}` },
+    el('h3', {}, topics[g.topic] [state.language]),
+    el('ul', { class: 'readings' }, g.findings.map(f => el('li', {}, el('b', {}, t().holds(f.model)), el('span', {}, f.text[state.language])))),
+    el('p', {}, see(uniqueSources(g.findings))),
+    el('div', { class: 'choices', role: 'group', 'aria-label': topics[g.topic] [state.language] },
+      positions.map(p => el('button', { type: 'button', 'data-choice': `${g.topic}:${p}`, 'aria-pressed': !!chosen && 'position' in chosen && chosen.position === p, onclick: () => settle(g.topic, { position: p }) },
+        outcomes[g.topic] [p] .choice[state.language])),
+      el('button', { type: 'button', 'data-choice': `${g.topic}:own`, 'aria-pressed': !!own, onclick: () => { settle(g.topic, { own: own ? chosen.own : '' }); document.getElementById(`own-${g.topic}`)?.focus(); } }, t().own)),
+    own && el('label', { class: 'own' }, t().ownLabel, el('textarea', { id: `own-${g.topic}`, rows: 2, oninput: (e       ) => {
+      state.decisions[g.topic] = { own: (e.target                       ).value }; state.signed = false; renderReport();
+    } }, chosen.own)));
+}
+const uniqueSources = (findings           )           => [...new Map(findings.flatMap(f => f.sources).map(s => [JSON.stringify(s), s])).values()].filter((s, _, all) => s.kind === all.find(x => x.kind === 'image')?.kind || !all.some(x => x.kind === 'image'));
+
+function explain(p         )         {
+  const tr = state.language === 'tr';
+  if (p.rule === 'value_in_cell') {
+    const name = TESTS[p.test].name[state.language].toLocaleLowerCase(tr ? 'tr' : 'en'), unit = TESTS[p.test].unit;
+    const other = p.foundAt.find(f => f.eye === p.eye) ?? p.foundAt[0];
+    const where = !other ? '' : other.eye !== p.eye
+      ? (tr ? ` ${show(p.claimed, p.test)} değeri ${t().eye[other.eye]}e ait.` : ` The value ${show(p.claimed, p.test)} belongs to the ${t().eye[other.eye]}.`)
+      : (tr ? ` ${show(p.claimed, p.test)} değeri ${day(record.visits[other.visit] )} tarihli muayeneden.` : ` The value ${show(p.claimed, p.test)} is from the visit of ${day(record.visits[other.visit] )}.`);
+    return (tr ? `Kayıtta ${t().eye[p.eye]} için ${name} ${show(p.recorded, p.test)} ${unit}.` : `In the record, ${name} of the ${t().eye[p.eye]} is ${show(p.recorded, p.test)} ${unit}.`) + where;
+  }
+  if (p.rule === 'quote_in_note') return tr ? 'Notta böyle bir söz yok. Notta aile öyküsünün bilinmediği yazıyor.' : 'The note does not say this. It says the family history is not known.';
+  return p.rule;
+}
+const dropped = () => el('section', {}, el('h2', {}, t().out), el('p', { class: 'lead' }, t().outLead),
+  el('ul', { class: 'list' }, refused.map(({ finding: f, problems }) => el('li', {}, el('p', {}, el('b', {}, `${t().holds(f.model)}: `), el('s', {}, f.text[state.language])),
+    el('p', { class: 'why' }, explain(problems[0] ), ' ', see(f.sources.map((s)         => (s.kind === 'cell' ? { ...s, value: record.measurements[s.test][s.eye][s.visit]  } : s))))))));
+
+/* --- the report ------------------------------------------------------------------------------------------------------ */
+function report()              {
+  const open = openQuestions(state.decisions), sections = draft(state.decisions), lines = sections.flatMap(s => s.lines);
+  const line = (x      ) => {
+    const gone = state.removed.has(x.id);
+    if (gone && state.signed) return null;
+    const by = x.from === 'models' && x.models ? names(x.models) : t().from[x.from];
+    return el('li', { class: gone ? 'gone' : false }, el('span', {}, x.text[state.language]), el('span', { class: 'by' }, by, ' ',
+      x.link ? el('a', { href: x.link }, t().paper) : see(x.sources), ' ',
+      !state.signed && el('button', { type: 'button', class: 'link quiet', 'data-remove': x.id, onclick: () => { gone ? state.removed.delete(x.id) : state.removed.add(x.id); render(); } }, gone ? t().restore : t().remove)));
+  };
+  const did = [...questions.filter(g => !open.includes(g.topic)).map(g => {
+    const d = state.decisions[g.topic] ;
+    return `${topics[g.topic] [state.language]} ${'own' in d ? `“${d.own.trim()}”` : outcomes[g.topic] [d.position] .choice[state.language]}`;
+  }), ...lines.filter(x => state.removed.has(x.id)).map(x => `${t().removed}: ${x.text[state.language]}`)];
+  return el('section', { id: 'report', class: `card report${state.signed ? ' signed' : ''}` },
+    el('h2', {}, state.signed ? t().signed : t().draft), !state.signed && el('p', { class: 'lead' }, t().draftLead),
+    sections.filter(s => s.lines.length || (s.id === 'assessment' && open.length)).map((s         ) => el('div', {}, el('h3', {}, t().sections[s.id]), el('ul', {}, s.lines.map(line),
+      s.id === 'assessment' && open.map(topic => el('li', { class: 'open' }, topics[topic] [state.language]))))),
+    state.signed && did.length > 0 && el('div', { class: 'did' }, el('h3', {}, t().log), el('ul', {}, did.map(x => el('li', {}, x)))),
+    el('div', { class: 'row end' }, state.signed ? el('button', { type: 'button', class: 'main', onclick: () => { state.signed = false; render(); } }, t().reopen)
+      : [el('button', { type: 'button', class: 'main', id: 'sign', disabled: open.length > 0, onclick: () => { sign(state.decisions, state.removed); state.signed = true; render(); document.getElementById('report')?.scrollIntoView({ block: 'start' }); } }, t().sign),
+        open.length > 0 && el('span', { class: 'why' }, t().cannot)]));
+}
+function renderReport()       { document.getElementById('report') .replaceWith(report()); }
+
+function render()       {
+  const active = document.activeElement                      , y = scrollY;
+  const key = active && ['data-choice', 'data-see', 'data-remove', 'data-language'].flatMap(k => { const v = active.getAttribute(k); return v ? [[k, v]         ] : []; })[0];
+  document.documentElement.lang = state.language; document.title = t().title;
+  document.querySelectorAll             ('[data-language]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.language === state.language)));
+  document.getElementById('main') .replaceChildren(
+    el('h1', {}, t().h1), el('p', { class: 'lead' }, t().lead(refused.length, questions.length)),
+    el('div', { class: 'work' }, el('div', { class: 'reading' }, el('section', {}, el('h2', {}, t().decide), questions.map(question)), dropped(), report()), chart()),
+    el('button', { type: 'button', class: 'main opener', onclick: () => { state.chartOpen = true; render(); } }, t().openChart),
+    el('footer', {}, el('p', {}, t().foot), el('p', {}, el('a', { href: 'https://github.com/noitcnuf/curalith-demo' }, t().code), ' · ', el('a', { href: 'https://www.curalith.com' }, t().product), ' · ', el('a', { href: 'https://www.linkedin.com/in/nesetozeren' }, t().who))));
+  if (key) [...document.querySelectorAll             (`[${key[0]}]`)].find(n => n.getAttribute(key[0]) === key[1])?.focus({ preventScroll: true });
+  scrollTo(0, y);
+}
+document.querySelectorAll             ('[data-language]').forEach(b => b.addEventListener('click', () => {
+  state.language = b.dataset.language            ; try { localStorage.setItem('curalith-demo-language', state.language); } catch { /* only a convenience */ } render();
+}));
+addEventListener('keydown', e => { if (e.key === 'Escape' && state.chartOpen) { state.chartOpen = false; render(); } });
+render();
+</script>
+</body>
+</html>
