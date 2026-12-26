@@ -1,20 +1,20 @@
 import type { PatientRecord } from './types.ts';
 
-/** An invented patient. No line here comes from a real one. */
+/** A sample case. No line here comes from a real patient. */
 export const record: PatientRecord = {
   visits: ['2025-01-14', '2025-10-21', '2026-11-17'],
   note: [
     { id: 'n1', text: {
-      tr: '64 yaşında. Ocak 2025’te iki gözde primer açık açılı glokom tanısı kondu, damla başlandı.',
-      en: '64 years old. Primary open-angle glaucoma was diagnosed in both eyes in January 2025 and drops were started.' } },
+      tr: '64 yaşında. Ocak 2025’te her iki gözde primer açık açılı glokom tanısı konmuş, topikal tedavi başlanmış.',
+      en: '64 years old. Primary open-angle glaucoma was diagnosed in both eyes in January 2025 and topical treatment was started.' } },
     { id: 'n2', text: {
-      tr: 'Son iki aydır damlayı haftada birkaç gün unuttuğunu söylüyor.',
-      en: 'Says that for the last two months the drops have been missed a few days a week.' } },
-    { id: 'n3', text: { tr: 'Ağrı, kızarıklık ya da ani görme kaybı yok.', en: 'No pain, redness or sudden loss of vision.' } },
-    { id: 'n4', text: { tr: 'Ailede glokom olup olmadığı bilinmiyor.', en: 'Whether there is glaucoma in the family is not known.' } },
+      tr: 'Son iki aydır damlasını haftada birkaç gün unuttuğunu belirtiyor.',
+      en: 'Reports that for the last two months the drops have been missed a few days a week.' } },
+    { id: 'n3', text: { tr: 'Ağrı, kızarıklık veya ani görme kaybı yok.', en: 'No pain, redness or sudden loss of vision.' } },
+    { id: 'n4', text: { tr: 'Ailede glokom öyküsü bilinmiyor.', en: 'Family history of glaucoma is unknown.' } },
     { id: 'n5', text: {
-      tr: 'Tansiyon ilacı kullanıyor, adını hatırlamıyor.',
-      en: 'Takes a medicine for blood pressure but does not remember its name.' } },
+      tr: 'Antihipertansif ilaç kullanıyor, adını hatırlamıyor.',
+      en: 'Takes an antihypertensive drug but does not recall its name.' } },
   ],
   measurements: {
     pressure: { right: [24, 17, 18], left: [23, 17, 22] },

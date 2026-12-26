@@ -1,6 +1,6 @@
 import type { Eye, Finding, PatientRecord, Source, Test } from '../src/types.ts';
 
-/** Invented records made from a seed, and the questions put to the models. Every question has one right answer, worked out
+/** Synthetic records made from a seed, and the questions put to the models. Every question has one right answer, worked out
  *  here by plain code, so an answer can be scored without anyone's judgement. */
 export const EYES: Eye[] = ['right', 'left'];
 const UNITS: Record<Test, string> = { pressure: 'mmHg', fibres: 'µm', field: 'dB', signal: 'out of 10', acuity: 'decimal' };

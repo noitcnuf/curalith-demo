@@ -1,6 +1,6 @@
 # Results
 
-Written by `node eval/score.ts` from the answers in `eval/answers`. 100 invented records, 8 questions each, 5 models, 4000 answers asked for.
+Written by `node eval/score.ts` from the answers in `eval/answers`. 100 synthetic records, 8 questions each, 5 models, 4000 answers asked for.
 Intervals are 95%, from drawing whole records again 2,000 times.
 
 ## Three models together

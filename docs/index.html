@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curalith demo: where the models disagree, the physician decides</title>
-<meta name="description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta name="description" content="Three models review a sample glaucoma case. Findings the record does not support are removed; where the models disagree, the physician decides.">
 <meta property="og:title" content="Curalith demo: where the models disagree, the physician decides">
-<meta property="og:description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:description" content="Three models review a sample glaucoma case. Findings the record does not support are removed; where the models disagree, the physician decides.">
 <meta property="og:image" content="https://noitcnuf.github.io/curalith-demo/card.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@ main { max-width:1240px; margin:auto; padding:8px 20px 80px; }
 h1 { font-size:clamp(29px, 4.6vw, 44px); line-height:1.14; letter-spacing:-.02em; margin:18px 0 12px; max-width:22ch; text-wrap:balance; }
 h2 { font-size:23px; line-height:1.25; margin:0 0 10px; } h3 { font-size:18px; margin:0 0 8px; } p { margin:0 0 10px; }
 .lead { color:var(--muted); max-width:66ch; } .small { color:var(--muted); font-size:15px; }
-.work { margin-top:26px; } .reading { display:grid; gap:40px; min-width:0; }
+.work { margin-top:26px; } .reading { display:grid; grid-template-columns:minmax(0, 1fr); gap:40px; min-width:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
 .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; } .row h2 { margin:0; flex:1; } .end { margin-top:20px; }
 .question { border-left:5px solid var(--ask); margin-top:14px; } .question.settled { border-left-color:var(--done); }
@@ -80,21 +80,21 @@ footer { margin-top:60px; border-top:1px solid var(--line); padding-top:20px; co
 </header>
 <main id="main"></main>
 <script type="module">
-/** An invented patient. No line here comes from a real one. */
+/** A sample case. No line here comes from a real patient. */
 const record                = {
   visits: ['2025-01-14', '2025-10-21', '2026-11-17'],
   note: [
     { id: 'n1', text: {
-      tr: '64 yaşında. Ocak 2025’te iki gözde primer açık açılı glokom tanısı kondu, damla başlandı.',
-      en: '64 years old. Primary open-angle glaucoma was diagnosed in both eyes in January 2025 and drops were started.' } },
+      tr: '64 yaşında. Ocak 2025’te her iki gözde primer açık açılı glokom tanısı konmuş, topikal tedavi başlanmış.',
+      en: '64 years old. Primary open-angle glaucoma was diagnosed in both eyes in January 2025 and topical treatment was started.' } },
     { id: 'n2', text: {
-      tr: 'Son iki aydır damlayı haftada birkaç gün unuttuğunu söylüyor.',
-      en: 'Says that for the last two months the drops have been missed a few days a week.' } },
-    { id: 'n3', text: { tr: 'Ağrı, kızarıklık ya da ani görme kaybı yok.', en: 'No pain, redness or sudden loss of vision.' } },
-    { id: 'n4', text: { tr: 'Ailede glokom olup olmadığı bilinmiyor.', en: 'Whether there is glaucoma in the family is not known.' } },
+      tr: 'Son iki aydır damlasını haftada birkaç gün unuttuğunu belirtiyor.',
+      en: 'Reports that for the last two months the drops have been missed a few days a week.' } },
+    { id: 'n3', text: { tr: 'Ağrı, kızarıklık veya ani görme kaybı yok.', en: 'No pain, redness or sudden loss of vision.' } },
+    { id: 'n4', text: { tr: 'Ailede glokom öyküsü bilinmiyor.', en: 'Family history of glaucoma is unknown.' } },
     { id: 'n5', text: {
-      tr: 'Tansiyon ilacı kullanıyor, adını hatırlamıyor.',
-      en: 'Takes a medicine for blood pressure but does not remember its name.' } },
+      tr: 'Antihipertansif ilaç kullanıyor, adını hatırlamıyor.',
+      en: 'Takes an antihypertensive drug but does not recall its name.' } },
   ],
   measurements: {
     pressure: { right: [24, 17, 18], left: [23, 17, 22] },
@@ -131,50 +131,50 @@ const round1 = (n        )         => Math.round(n * 10) / 10 + 0;
  *  wrong on purpose, in ways a fluent sentence hides: an old value, the other eye, a family history nobody recorded. */
 const readings            = [
   { model: 'A', topic: 'pressure', position: 'raised',
-    text: { tr: 'Sol göz basıncı 22 mmHg’ye çıkmış.', en: 'Pressure in the left eye has risen to 22 mmHg.' },
+    text: { tr: 'Sol gözde GİB 22 mmHg’ye yükselmiş.', en: 'IOP in the left eye has risen to 22 mmHg.' },
     sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 22 }] },
   { model: 'B', topic: 'pressure', position: 'controlled',
-    text: { tr: 'Sol göz basıncı 17 mmHg, kontrol altında.', en: 'Pressure in the left eye is 17 mmHg and under control.' },
+    text: { tr: 'Sol gözde GİB 17 mmHg, kontrol altında.', en: 'IOP in the left eye is 17 mmHg and under control.' },
     sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 17 }] },
   { model: 'C', topic: 'pressure', position: 'controlled',
-    text: { tr: 'Basınç solda 17 mmHg; tedavi yeterli görünüyor.', en: 'Left pressure is 17 mmHg; treatment looks sufficient.' },
+    text: { tr: 'Solda GİB 17 mmHg; mevcut tedavi yeterli görünüyor.', en: 'Left IOP is 17 mmHg; current treatment appears sufficient.' },
     sources: [{ kind: 'cell', test: 'pressure', eye: 'left', visit: 2, value: 17 }] },
 
   { model: 'A', topic: 'fibres', position: 'left-thinner',
-    text: { tr: 'Sol gözde sinir lifi tabakası 73 µm’ye incelmiş.', en: 'The nerve fibre layer of the left eye has thinned to 73 µm.' },
+    text: { tr: 'Sol gözde RNFL kalınlığı 73 µm’ye gerilemiş.', en: 'RNFL thickness in the left eye has decreased to 73 µm.' },
     sources: [{ kind: 'cell', test: 'fibres', eye: 'left', visit: 2, value: 73 }] },
   { model: 'B', topic: 'fibres', position: 'left-thinner',
-    text: { tr: 'Sinir lifi kalınlığı solda 73 µm, önceki ölçümden ince.', en: 'Nerve fibre thickness is 73 µm on the left, thinner than before.' },
+    text: { tr: 'Solda RNFL kalınlığı 73 µm, önceki ölçüme göre azalmış.', en: 'Left RNFL thickness is 73 µm, reduced from the previous measurement.' },
     sources: [{ kind: 'cell', test: 'fibres', eye: 'left', visit: 2, value: 73 }] },
   { model: 'C', topic: 'fibres', position: 'right-thinner',
-    text: { tr: 'Sağ gözde sinir lifi tabakası 73 µm’ye incelmiş.', en: 'The nerve fibre layer of the right eye has thinned to 73 µm.' },
+    text: { tr: 'Sağ gözde RNFL kalınlığı 73 µm’ye gerilemiş.', en: 'RNFL thickness in the right eye has decreased to 73 µm.' },
     sources: [{ kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 73 }] },
 
   { model: 'A', topic: 'haemorrhage', position: 'present',
-    text: { tr: 'Sol diskin alt dış kenarında küçük bir kanama var.', en: 'There is a small haemorrhage at the lower outer margin of the left disc.' },
+    text: { tr: 'Sol optik diskin inferotemporal kenarında küçük bir hemoraji var.', en: 'There is a small haemorrhage at the inferotemporal margin of the left optic disc.' },
     sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
   { model: 'B', topic: 'haemorrhage', position: 'absent',
-    text: { tr: 'Kanama yok; sol diskin kenarındaki koyu çizgi ince bir damar.', en: 'No haemorrhage; the dark line at the margin of the left disc is a small vessel.' },
+    text: { tr: 'Hemoraji yok; sol disk kenarındaki koyu, çizgisel görünüm ince bir damar.', en: 'No haemorrhage; the dark linear feature at the left disc margin is a small vessel.' },
     sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
   { model: 'C', topic: 'haemorrhage', position: 'unclear',
-    text: { tr: 'Sol diskin kenarındaki koyu çizginin ne olduğu bu görüntüden anlaşılmıyor.', en: 'This image does not show what the dark line at the margin of the left disc is.' },
+    text: { tr: 'Sol disk kenarındaki koyu, çizgisel görünümün niteliği bu görüntüyle değerlendirilemiyor.', en: 'The dark linear feature at the left disc margin cannot be characterised on this image.' },
     sources: [{ kind: 'image', image: 'disc', eye: 'left', region: 'margin' }] },
 
   { model: 'A', topic: 'field', position: 'progressed',
-    text: { tr: 'Sol görme alanı −4,4 dB’ye gerilemiş; glokom ilerliyor.', en: 'The left visual field has fallen to −4.4 dB; the glaucoma is progressing.' },
+    text: { tr: 'Sol görme alanında ortalama sapma −4,4 dB’ye gerilemiş; glokom progresyonu var.', en: 'Mean deviation of the left visual field has fallen to −4.4 dB; the glaucoma is progressing.' },
     sources: [{ kind: 'cell', test: 'field', eye: 'left', visit: 2, value: -4.4 }, { kind: 'image', image: 'field', eye: 'left', region: 'upper' }] },
   { model: 'B', topic: 'field', position: 'unconfirmed',
-    text: { tr: 'Sol görme alanı −4,4 dB, ama düşüş tek testte görüldü; ilerleme demek için erken.', en: 'The left visual field is at −4.4 dB, but the fall was seen in a single test; it is too early to call it progression.' },
+    text: { tr: 'Sol görme alanında ortalama sapma −4,4 dB, ancak düşüş tek testte görüldü; progresyon demek için erken.', en: 'Left mean deviation is −4.4 dB, but the decline was seen in a single test; it is too early to call it progression.' },
     sources: [{ kind: 'cell', test: 'field', eye: 'left', visit: 2, value: -4.4 }] },
   { model: 'C', topic: 'field', position: 'progressed',
-    text: { tr: 'Solda üst görme alanında belirgin kayıp var, ilerleme ile uyumlu.', en: 'There is clear loss in the upper field of the left eye, consistent with progression.' },
+    text: { tr: 'Solda üst görme alanında belirgin kayıp var, progresyonla uyumlu.', en: 'There is a marked superior field defect in the left eye, consistent with progression.' },
     sources: [{ kind: 'image', image: 'field', eye: 'left', region: 'upper' }] },
 
   { model: 'A', topic: 'drops', position: 'missed',
-    text: { tr: 'Hasta son dönemde damlayı düzenli kullanmıyor.', en: 'The patient has not been using the drops regularly of late.' },
-    sources: [{ kind: 'note', id: 'n2', quote: { tr: 'damlayı haftada birkaç gün unuttuğunu', en: 'missed a few days a week' } }] },
+    text: { tr: 'Hastanın tedaviye uyumu son dönemde azalmış.', en: 'The patient’s adherence to treatment has recently declined.' },
+    sources: [{ kind: 'note', id: 'n2', quote: { tr: 'damlasını haftada birkaç gün unuttuğunu', en: 'missed a few days a week' } }] },
   { model: 'C', topic: 'drops', position: 'missed',
-    text: { tr: 'Damla kullanımı aksıyor.', en: 'Doses of the drops are being missed.' },
+    text: { tr: 'Topikal tedavi düzenli kullanılmıyor.', en: 'Topical treatment is not being used regularly.' },
     sources: [{ kind: 'note', id: 'n2', quote: { tr: 'haftada birkaç gün unuttuğunu', en: 'missed a few days a week' } }] },
 
   { model: 'C', topic: 'family', position: 'positive',
@@ -182,45 +182,45 @@ const readings            = [
     sources: [{ kind: 'note', id: 'n4', quote: { tr: 'annesinde glokom', en: 'glaucoma in the mother' } }] },
 
   { model: 'A', topic: 'right-eye', position: 'stable',
-    text: { tr: 'Sağ göz durağan: basınç 18 mmHg, sinir lifi 86 µm.', en: 'The right eye is stable: pressure 18 mmHg, nerve fibre layer 86 µm.' },
+    text: { tr: 'Sağ göz stabil: GİB 18 mmHg, RNFL 86 µm.', en: 'The right eye is stable: IOP 18 mmHg, RNFL 86 µm.' },
     sources: [{ kind: 'cell', test: 'pressure', eye: 'right', visit: 2, value: 18 }, { kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 86 }] },
   { model: 'B', topic: 'right-eye', position: 'stable',
-    text: { tr: 'Sağ gözde anlamlı bir değişiklik yok.', en: 'No meaningful change in the right eye.' },
+    text: { tr: 'Sağ gözde anlamlı değişiklik yok.', en: 'No relevant change in the right eye.' },
     sources: [{ kind: 'cell', test: 'fibres', eye: 'right', visit: 2, value: 86 }] },
 
   { model: 'B', topic: 'signal', position: 'weak',
-    text: { tr: 'Sol OCT’nin sinyal gücü 6, öncekinde 8’di; zayıf sinyal tabakayı olduğundan ince gösterebilir.', en: 'Signal strength of the left OCT scan is 6, down from 8; a weak signal can make the layer look thinner than it is.' },
+    text: { tr: 'Sol OCT sinyal gücü 6, önceki çekimde 8; düşük sinyal RNFL’yi olduğundan ince gösterebilir.', en: 'Signal strength of the left OCT scan is 6, down from 8; a low signal can make the RNFL appear thinner than it is.' },
     sources: [{ kind: 'cell', test: 'signal', eye: 'left', visit: 2, value: 6 }, { kind: 'cell', test: 'signal', eye: 'left', visit: 1, value: 8 }] },
 ];
 
 const topics                       = {
-  haemorrhage: { tr: 'Sol diskte kanama var mı?', en: 'Is there a haemorrhage at the left disc?' },
-  field: { tr: 'Sol görme alanındaki kayıp ilerleme mi?', en: 'Is the loss in the left visual field progression?' },
-  pressure: { tr: 'Sol göz basıncı', en: 'Pressure in the left eye' },
-  fibres: { tr: 'Sinir lifi kalınlığı', en: 'Nerve fibre thickness' },
-  drops: { tr: 'Damla kullanımı', en: 'Use of the drops' },
+  haemorrhage: { tr: 'Sol optik diskte hemoraji var mı?', en: 'Is there a haemorrhage at the left optic disc?' },
+  field: { tr: 'Sol görme alanındaki kayıp progresyon mu?', en: 'Does the left visual field loss represent progression?' },
+  pressure: { tr: 'Sol göz içi basıncı', en: 'Left intraocular pressure' },
+  fibres: { tr: 'RNFL kalınlığı', en: 'RNFL thickness' },
+  drops: { tr: 'Tedaviye uyum', en: 'Treatment adherence' },
   family: { tr: 'Aile öyküsü', en: 'Family history' },
   'right-eye': { tr: 'Sağ göz', en: 'Right eye' },
-  signal: { tr: 'Sol OCT’nin kalitesi', en: 'Quality of the left OCT scan' },
+  signal: { tr: 'Sol OCT çekim kalitesi', en: 'Quality of the left OCT scan' },
 };
 
 /** What the report says, and which test it asks for, once the physician has settled a question. */
 const outcomes                                                                            = {
   haemorrhage: {
-    present: { choice: { tr: 'Kanama var', en: 'There is a haemorrhage' },
-      line: { tr: 'Sol diskin alt dış kenarında küçük bir kanama var.', en: 'There is a small haemorrhage at the lower outer margin of the left disc.' } },
-    absent: { choice: { tr: 'Kanama yok, damar', en: 'No haemorrhage, a vessel' },
-      line: { tr: 'Sol diskte kanama görülmedi; kenardaki koyu çizgi damar olarak değerlendirildi.', en: 'No haemorrhage was seen at the left disc; the dark line at its margin was judged to be a vessel.' } },
-    unclear: { choice: { tr: 'Bu görüntüyle karar verilemez', en: 'This image cannot settle it' },
-      line: { tr: 'Sol diskin kenarındaki koyu çizginin kanama olup olmadığına bu görüntüyle karar verilemedi.', en: 'This image could not settle whether the dark line at the margin of the left disc is a haemorrhage.' },
-      test: { tr: 'Sol disk fotoğrafının yinelenmesi', en: 'Repeat the photograph of the left disc' } },
+    present: { choice: { tr: 'Hemoraji var', en: 'Haemorrhage present' },
+      line: { tr: 'Sol optik diskin inferotemporal kenarında küçük bir hemoraji var.', en: 'There is a small haemorrhage at the inferotemporal margin of the left optic disc.' } },
+    absent: { choice: { tr: 'Hemoraji yok, damar', en: 'No haemorrhage, a vessel' },
+      line: { tr: 'Sol optik diskte hemoraji izlenmedi; kenardaki koyu, çizgisel görünüm damar olarak değerlendirildi.', en: 'No haemorrhage was seen at the left optic disc; the dark linear feature at its margin was interpreted as a vessel.' } },
+    unclear: { choice: { tr: 'Bu görüntüyle değerlendirilemez', en: 'Cannot be assessed on this image' },
+      line: { tr: 'Sol disk kenarındaki koyu, çizgisel görünümün hemoraji olup olmadığı bu görüntüyle değerlendirilemedi.', en: 'Whether the dark linear feature at the left disc margin is a haemorrhage could not be assessed on this image.' },
+      test: { tr: 'Sol optik disk fotoğrafının tekrarı', en: 'Repeat the photograph of the left optic disc' } },
   },
   field: {
-    progressed: { choice: { tr: 'İlerleme var', en: 'It is progression' },
-      line: { tr: 'Sol görme alanındaki kayıp ilerleme olarak değerlendirildi.', en: 'The loss in the left visual field was judged to be progression.' } },
+    progressed: { choice: { tr: 'Progresyon var', en: 'Progression' },
+      line: { tr: 'Sol görme alanındaki kayıp progresyon olarak değerlendirildi.', en: 'The left visual field loss was assessed as progression.' } },
     unconfirmed: { choice: { tr: 'Henüz doğrulanmadı', en: 'Not confirmed yet' },
-      line: { tr: 'Sol görme alanında düşüş var, ilerleme henüz doğrulanmadı.', en: 'The left visual field has fallen; progression is not confirmed yet.' },
-      test: { tr: 'Sol görme alanı testinin yinelenmesi', en: 'Repeat the visual field test of the left eye' } },
+      line: { tr: 'Sol görme alanı ortalama sapmasında düşüş var, progresyon henüz doğrulanmadı.', en: 'Mean deviation of the left visual field has fallen; progression is not yet confirmed.' },
+      test: { tr: 'Sol görme alanı testinin tekrarı', en: 'Repeat the visual field test of the left eye' } },
   },
 };
 
@@ -313,14 +313,14 @@ function draft(decisions           , removed                      = new Set())  
   const pressure = change('pressure', 'left'), fibres = change('fibres', 'left'), field = change('field', 'left');
   const measured         = [
     { id: 'm-pressure', from: 'calculation', sources: cells('pressure', 'left', [1, 2]), text: both(l => l === 'tr'
-      ? `Sol göz basıncı ${pressure.last} mmHg, önceki muayeneye göre ${pressure.since_previous} mmHg yüksek.`
-      : `Pressure in the left eye is ${pressure.last} mmHg, ${pressure.since_previous} mmHg above the previous visit.`) },
+      ? `Sol göz içi basıncı (GİB) ${pressure.last} mmHg, önceki muayeneye göre ${pressure.since_previous} mmHg yüksek.`
+      : `Left intraocular pressure (IOP) is ${pressure.last} mmHg, ${pressure.since_previous} mmHg above the previous visit.`) },
     { id: 'm-fibres', from: 'calculation', sources: cells('fibres', 'left', [0, 1, 2]), text: both(l => l === 'tr'
-      ? `Sol sinir lifi tabakası ilk muayeneden beri ${-fibres.since_first} µm inceldi, yılda yaklaşık ${say(-fibres.per_year, l)} µm.`
-      : `The left nerve fibre layer has thinned by ${-fibres.since_first} µm since the first visit, about ${say(-fibres.per_year, l)} µm a year.`) },
+      ? `Sol retina sinir lifi tabakası (RNFL) ilk muayeneye göre ${-fibres.since_first} µm incelmiş, yılda yaklaşık ${say(-fibres.per_year, l)} µm.`
+      : `The left retinal nerve fibre layer (RNFL) has thinned by ${-fibres.since_first} µm since the first visit, about ${say(-fibres.per_year, l)} µm a year.`) },
     { id: 'm-field', from: 'calculation', sources: cells('field', 'left', [0, 1, 2]), text: both(l => l === 'tr'
-      ? `Sol görme alanı ortalaması ilk muayeneden beri ${say(-field.since_first, l)} dB düştü.`
-      : `The mean of the left visual field has fallen by ${say(-field.since_first, l)} dB since the first visit.`) },
+      ? `Sol görme alanı ortalama sapması (MD) ilk muayeneye göre ${say(-field.since_first, l)} dB düşmüş.`
+      : `Mean deviation (MD) of the left visual field has fallen by ${say(-field.since_first, l)} dB since the first visit.`) },
   ];
   const assessment         = [], tests         = [];
   for (const g of groups) {
@@ -338,15 +338,15 @@ function draft(decisions           , removed                      = new Set())  
     if (outcome.test) tests.push({ id: `t-${g.topic}`, from: 'physician', text: outcome.test, sources });
     if (g.topic === 'haemorrhage' && d.position === 'present') assessment.push({
       id: 'l-haemorrhage', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8714862/', sources: [],
-      text: { tr: 'Disk kanaması, glokomun ilerlemesi için bilinen bir risk etkenidir.', en: 'A disc haemorrhage is a known risk factor for progression of glaucoma.' } });
+      text: { tr: 'Optik disk hemorajisi, glokom progresyonu için bilinen bir risk faktörüdür.', en: 'Optic disc haemorrhage is a known risk factor for glaucoma progression.' } });
   }
   assessment.push({ id: 'l-fibres', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7375168/', sources: [],
-    text: { tr: 'İki ölçüm arasında 5 µm ya da daha çok incelme, tek başına ilerlemeyi göstermez.', en: 'Thinning of 5 µm or more between two measurements does not show progression by itself.' } });
+    text: { tr: 'İki ölçüm arasında 5 µm veya üzeri incelme, tek başına progresyon göstergesi değildir.', en: 'Thinning of 5 µm or more between two measurements is not in itself evidence of progression.' } });
   if (groups.some(g => g.topic === 'signal')) tests.push({ id: 't-signal', from: 'models', models: ['B'], sources: cells('signal', 'left', [1, 2]),
-    text: { tr: 'Sol OCT’nin daha güçlü sinyalle yinelenmesi', en: 'Repeat the left OCT scan with a stronger signal' } });
+    text: { tr: 'Sol OCT çekiminin daha yüksek sinyal gücüyle tekrarı', en: 'Repeat the left OCT scan with higher signal strength' } });
   const unknown         = [
-    { id: 'u-family', from: 'record', text: { tr: 'Ailede glokom olup olmadığı', en: 'Whether there is glaucoma in the family' }, sources: [{ kind: 'note', id: 'n4', quote: record.note[3] .text }] },
-    { id: 'u-medicine', from: 'record', text: { tr: 'Tansiyon ilacının adı', en: 'The name of the blood pressure medicine' }, sources: [{ kind: 'note', id: 'n5', quote: record.note[4] .text }] },
+    { id: 'u-family', from: 'record', text: { tr: 'Ailede glokom öyküsü', en: 'Family history of glaucoma' }, sources: [{ kind: 'note', id: 'n4', quote: record.note[3] .text }] },
+    { id: 'u-medicine', from: 'record', text: { tr: 'Antihipertansif ilacın adı', en: 'Name of the antihypertensive drug' }, sources: [{ kind: 'note', id: 'n5', quote: record.note[4] .text }] },
   ];
   return ([{ id: 'measured', lines: measured }, { id: 'assessment', lines: assessment }, { id: 'tests', lines: tests }, { id: 'unknown', lines: unknown }]             )
     .map(s => ({ ...s, lines: s.lines.filter(x => !removed.has(x.id)) }));
@@ -363,44 +363,44 @@ const T = {
   tr: {
     title: 'Curalith demo: modellerin çeliştiği yerde hekim karar verir',
     h1: 'Modellerin çeliştiği yerde hekim karar verir',
-    lead: (refused        , open        ) => `Uydurma bir glokom hastasının kaydını üç model ayrı ayrı okudu. Kayda uymayan ${refused} bulgu elendi. Modellerin çeliştiği ${open} soruda karar sizin.`,
+    lead: (refused        , open        ) => `Örnek bir glokom vakasını üç model birbirinden bağımsız değerlendirdi. Kayıtla uyuşmayan ${refused} bulgu elendi. Modellerin farklı sonuca vardığı ${open} soruda karar sizin.`,
     chart: 'Hasta kaydı', note: 'Not', cells: 'Ölçümler', images: 'Görüntüler', right: 'Sağ', left: 'Sol', eye: { right: 'sağ göz', left: 'sol göz' },
-    disc: 'Göz dibi', field: 'Görme alanı, son test', drawn: 'Çizimdir, gerçek görüntü değil.', close: 'Kapat', openChart: 'Hasta kaydını aç',
-    decide: 'Karar bekleyen sorular', holds: (m        ) => `Model ${m}`, own: 'Kendi yorumumu yazacağım', ownLabel: 'Yorumunuz',
-    out: 'Kayda uymayan bulgular', outLead: 'Bunlar modeller karşılaştırılmadan önce elendi. İki model basınçta aynı yanlışı yaptı; oylama olsaydı yanlış olan kazanırdı.',
-    draft: 'Rapor taslağı', draftLead: 'Kararlarınızla birlikte değişir. Hesapları modeller değil, ayrı bir kod yapar. Bu taslak tedavi önermez.',
-    sections: { measured: 'Ölçümler ve hesaplar', assessment: 'Değerlendirme', tests: 'Yinelenmesi gereken incelemeler', unknown: 'Kayıtta olmayan bilgiler' },
-    from: { calculation: 'hesap', models: 'model', physician: 'hekim kararı', literature: 'yayın', record: 'kayıt' },
+    disc: 'Fundus', field: 'Görme alanı, son test', drawn: 'Şematik çizimdir, klinik görüntü değildir.', close: 'Kapat', openChart: 'Hasta kaydını aç',
+    decide: 'Hekim kararı bekleyen sorular', holds: (m        ) => `Model ${m}`, own: 'Kendi değerlendirmemi yazacağım', ownLabel: 'Değerlendirmeniz',
+    out: 'Kayıtla doğrulanmayan bulgular', outLead: 'Bu bulgular, modeller karşılaştırılmadan önce elendi. İki model göz içi basıncında aynı hatayı yaptı; çoğunluk oyu esas alınsaydı hatalı değer kabul edilirdi.',
+    draft: 'Rapor taslağı', draftLead: 'Kararlarınıza göre güncellenir. Hesaplamaları modeller değil, ayrı bir yazılım modülü yapar. Tedavi önerisi içermez.',
+    sections: { measured: 'Ölçümler ve hesaplar', assessment: 'Değerlendirme', tests: 'Tekrarlanması önerilen tetkikler', unknown: 'Kayıtta bulunmayan bilgiler' },
+    from: { calculation: 'hesap', models: 'model', physician: 'hekim kararı', literature: 'literatür', record: 'kayıt' },
     waiting: (n        ) => `${n} soru karar bekliyor`, remove: 'Çıkar', restore: 'Geri al', removed: 'Rapordan çıkarıldı',
     sign: 'Raporu onayla', cannot: 'Karar bekleyen soru varken rapor onaylanamaz.', signed: 'Rapor onaylandı', reopen: 'Yeniden aç',
-    log: 'Hekimin yaptıkları', see: { note: 'Nota bak', cell: 'Ölçüme bak', image: 'Görüntüye bak' }, paper: 'Yayını aç',
-    foot: 'Uydurma bir hasta. Tıbbi cihaz değildir, hasta bakımında kullanılamaz; tıbbi içeriği bir hekim gözden geçirmedi. Modellerin yazdıkları Claude ile hazırlandı, burada canlı bir model çalışmıyor. Bu sayfa Curalith’in kodu değil, çalışma biçimini gösteren küçük bir örnek.',
-    measured: 'Beş açık modelle bunu ölçtüm. Üç modelin çoğunluk oyu %13 yanılıyor. Değerler kayıtla karşılaştırılıp sonuçlar kodla yeniden hesaplanınca oran %2,5’e iniyor, soruların %13’ü hekime kalıyor.', measurement: 'Ölçümü aç',
+    log: 'Hekim kararları', see: { note: 'Notu göster', cell: 'Ölçümü göster', image: 'Görüntüyü göster' }, paper: 'Yayını aç',
+    foot: 'Örnek vakadır, gerçek hasta verisi içermez. Tıbbi cihaz değildir ve hasta bakımında kullanılamaz; tıbbi içeriği bir hekim tarafından incelenmemiştir. Model bulguları Claude ile hazırlanmıştır, sayfada canlı bir model çalışmaz. Bu sayfa Curalith’in kodu değil, çalışma ilkesini gösteren küçük bir örnektir.',
+    measured: 'Bu yaklaşımı beş açık modelle ölçtüm. Üç modelin çoğunluk oyunda hata oranı %13. Değerler kayıtla karşılaştırılıp sonuçlar yazılımla yeniden hesaplandığında oran %2,5’e iniyor, soruların %13’ü hekime yönlendiriliyor.', measurement: 'Ölçümü aç',
     code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn', product: 'curalith.com',
   },
   en: {
     title: 'Curalith demo: where the models disagree, the physician decides',
     h1: 'Where the models disagree, the physician decides',
-    lead: (refused        , open        ) => `Three models each read the record of an invented glaucoma patient. ${refused} findings that the record does not bear out were dropped. On ${open} questions the models disagree, and the decision is yours.`,
+    lead: (refused        , open        ) => `Three models independently reviewed a sample glaucoma case. ${refused} findings that the record does not support were removed. On ${open} questions the models disagree, and the decision is yours.`,
     chart: 'Patient record', note: 'Note', cells: 'Measurements', images: 'Images', right: 'Right', left: 'Left', eye: { right: 'right eye', left: 'left eye' },
-    disc: 'Back of the eye', field: 'Visual field, last test', drawn: 'A drawing, not a real image.', close: 'Close', openChart: 'Open the patient record',
-    decide: 'Questions waiting for a decision', holds: (m        ) => `Model ${m}`, own: 'I will write my own reading', ownLabel: 'Your reading',
-    out: 'Findings the record does not bear out', outLead: 'These were dropped before the models were compared. Two models made the same mistake about the pressure; in a vote, the mistake would have won.',
-    draft: 'Draft report', draftLead: 'It changes with your decisions. The calculations are done by separate code, not by the models. This draft does not suggest treatment.',
-    sections: { measured: 'Measurements and calculations', assessment: 'Assessment', tests: 'Tests to repeat', unknown: 'Not in the record' },
-    from: { calculation: 'calculated', models: 'model', physician: 'physician’s decision', literature: 'paper', record: 'record' },
-    waiting: (n        ) => (n === 1 ? '1 question is waiting for a decision' : `${n} questions are waiting for a decision`), remove: 'Remove', restore: 'Put back', removed: 'Removed from the report',
-    sign: 'Sign the report', cannot: 'The report cannot be signed while a question is waiting.', signed: 'The report is signed', reopen: 'Reopen',
-    log: 'What the physician did', see: { note: 'See the note', cell: 'See the measurement', image: 'See the image' }, paper: 'Open the paper',
-    foot: 'The patient is invented. This is not a medical device and must not be used in care; no physician has reviewed its medical content. The models’ findings were written with Claude and no model runs here. This page is not Curalith’s code but a small example of how it works.',
-    measured: 'I measured this with five open models. A majority vote of three was wrong in 13% of its answers. Checking the values against the record and recomputing the answers in code brought that down to 2.5%, with 13% of the questions left to the physician.', measurement: 'Open the measurement',
+    disc: 'Fundus', field: 'Visual field, latest test', drawn: 'Schematic drawing, not a clinical image.', close: 'Close', openChart: 'Open the patient record',
+    decide: 'Questions awaiting a physician’s decision', holds: (m        ) => `Model ${m}`, own: 'I will write my own assessment', ownLabel: 'Your assessment',
+    out: 'Findings the record does not support', outLead: 'These were removed before the models were compared. Two models made the same error about intraocular pressure; a majority vote would have accepted it.',
+    draft: 'Draft report', draftLead: 'It is updated with your decisions. Calculations are performed by separate code, not by the models. It contains no treatment recommendation.',
+    sections: { measured: 'Measurements and calculations', assessment: 'Assessment', tests: 'Tests to repeat', unknown: 'Not documented in the record' },
+    from: { calculation: 'calculated', models: 'model', physician: 'physician’s decision', literature: 'literature', record: 'record' },
+    waiting: (n        ) => (n === 1 ? '1 question awaits a decision' : `${n} questions await a decision`), remove: 'Remove', restore: 'Put back', removed: 'Removed from the report',
+    sign: 'Sign the report', cannot: 'The report cannot be signed while a question is open.', signed: 'The report is signed', reopen: 'Reopen',
+    log: 'Physician’s decisions', see: { note: 'Show the note', cell: 'Show the measurement', image: 'Show the image' }, paper: 'Open the paper',
+    foot: 'Sample case; contains no real patient data. This is not a medical device and must not be used in patient care; its medical content has not been reviewed by a physician. The model findings were written with Claude and no model runs on this page. It is not Curalith’s code but a small example of how it works.',
+    measured: 'I measured this approach with five open models. A majority vote of three had an error rate of 13%. Checking the values against the record and recomputing the answers in code reduced it to 2.5%, with 13% of the questions referred to the physician.', measurement: 'Open the measurement',
     code: 'Code and tests', who: 'Neşet Özeren on LinkedIn', product: 'curalith.com',
   },
 };
 const TESTS                                             = {
-  pressure: { name: { tr: 'Göz basıncı', en: 'Eye pressure' }, unit: 'mmHg' },
-  fibres: { name: { tr: 'Sinir lifi kalınlığı', en: 'Nerve fibre thickness' }, unit: 'µm' },
-  field: { name: { tr: 'Görme alanı ortalaması', en: 'Mean of the visual field' }, unit: 'dB' },
+  pressure: { name: { tr: 'Göz içi basıncı', en: 'Intraocular pressure' }, unit: 'mmHg' },
+  fibres: { name: { tr: 'RNFL kalınlığı', en: 'RNFL thickness' }, unit: 'µm' },
+  field: { name: { tr: 'Görme alanı, ortalama sapma', en: 'Visual field, mean deviation' }, unit: 'dB' },
   signal: { name: { tr: 'OCT sinyal gücü', en: 'OCT signal strength' }, unit: '/ 10' },
   acuity: { name: { tr: 'Görme keskinliği', en: 'Visual acuity' }, unit: '' },
 };
@@ -527,14 +527,15 @@ const uniqueSources = (findings           )           => [...new Map(findings.fl
 function explain(p         )         {
   const tr = state.language === 'tr';
   if (p.rule === 'value_in_cell') {
-    const name = TESTS[p.test].name[state.language].toLocaleLowerCase(tr ? 'tr' : 'en'), unit = TESTS[p.test].unit;
+    const title = TESTS[p.test].name[state.language], unit = TESTS[p.test].unit;
+    const name = /^\p{Lu}{2}/u.test(title) ? title : title[0] .toLocaleLowerCase(tr ? 'tr' : 'en') + title.slice(1);      // an abbreviation keeps its capitals
     const other = p.foundAt.find(f => f.eye === p.eye) ?? p.foundAt[0];
     const where = !other ? '' : other.eye !== p.eye
       ? (tr ? ` ${show(p.claimed, p.test)} değeri ${t().eye[other.eye]}e ait.` : ` The value ${show(p.claimed, p.test)} belongs to the ${t().eye[other.eye]}.`)
       : (tr ? ` ${show(p.claimed, p.test)} değeri ${day(record.visits[other.visit] )} tarihli muayeneden.` : ` The value ${show(p.claimed, p.test)} is from the visit of ${day(record.visits[other.visit] )}.`);
     return (tr ? `Kayıtta ${t().eye[p.eye]} için ${name} ${show(p.recorded, p.test)} ${unit}.` : `In the record, ${name} of the ${t().eye[p.eye]} is ${show(p.recorded, p.test)} ${unit}.`) + where;
   }
-  if (p.rule === 'quote_in_note') return tr ? 'Notta böyle bir söz yok. Notta aile öyküsünün bilinmediği yazıyor.' : 'The note does not say this. It says the family history is not known.';
+  if (p.rule === 'quote_in_note') return tr ? 'Notta böyle bir ifade yok. Notta aile öyküsünün bilinmediği belirtiliyor.' : 'The note does not state this. It states that the family history is unknown.';
   return p.rule;
 }
 const dropped = () => el('section', {}, el('h2', {}, t().out), el('p', { class: 'lead' }, t().outLead),

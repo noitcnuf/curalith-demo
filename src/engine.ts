@@ -91,14 +91,14 @@ export function draft(decisions: Decisions, removed: ReadonlySet<string> = new S
   const pressure = change('pressure', 'left'), fibres = change('fibres', 'left'), field = change('field', 'left');
   const measured: Line[] = [
     { id: 'm-pressure', from: 'calculation', sources: cells('pressure', 'left', [1, 2]), text: both(l => l === 'tr'
-      ? `Sol göz basıncı ${pressure.last} mmHg, önceki muayeneye göre ${pressure.since_previous} mmHg yüksek.`
-      : `Pressure in the left eye is ${pressure.last} mmHg, ${pressure.since_previous} mmHg above the previous visit.`) },
+      ? `Sol göz içi basıncı (GİB) ${pressure.last} mmHg, önceki muayeneye göre ${pressure.since_previous} mmHg yüksek.`
+      : `Left intraocular pressure (IOP) is ${pressure.last} mmHg, ${pressure.since_previous} mmHg above the previous visit.`) },
     { id: 'm-fibres', from: 'calculation', sources: cells('fibres', 'left', [0, 1, 2]), text: both(l => l === 'tr'
-      ? `Sol sinir lifi tabakası ilk muayeneden beri ${-fibres.since_first} µm inceldi, yılda yaklaşık ${say(-fibres.per_year, l)} µm.`
-      : `The left nerve fibre layer has thinned by ${-fibres.since_first} µm since the first visit, about ${say(-fibres.per_year, l)} µm a year.`) },
+      ? `Sol retina sinir lifi tabakası (RNFL) ilk muayeneye göre ${-fibres.since_first} µm incelmiş, yılda yaklaşık ${say(-fibres.per_year, l)} µm.`
+      : `The left retinal nerve fibre layer (RNFL) has thinned by ${-fibres.since_first} µm since the first visit, about ${say(-fibres.per_year, l)} µm a year.`) },
     { id: 'm-field', from: 'calculation', sources: cells('field', 'left', [0, 1, 2]), text: both(l => l === 'tr'
-      ? `Sol görme alanı ortalaması ilk muayeneden beri ${say(-field.since_first, l)} dB düştü.`
-      : `The mean of the left visual field has fallen by ${say(-field.since_first, l)} dB since the first visit.`) },
+      ? `Sol görme alanı ortalama sapması (MD) ilk muayeneye göre ${say(-field.since_first, l)} dB düşmüş.`
+      : `Mean deviation (MD) of the left visual field has fallen by ${say(-field.since_first, l)} dB since the first visit.`) },
   ];
   const assessment: Line[] = [], tests: Line[] = [];
   for (const g of groups) {
@@ -116,15 +116,15 @@ export function draft(decisions: Decisions, removed: ReadonlySet<string> = new S
     if (outcome.test) tests.push({ id: `t-${g.topic}`, from: 'physician', text: outcome.test, sources });
     if (g.topic === 'haemorrhage' && d.position === 'present') assessment.push({
       id: 'l-haemorrhage', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8714862/', sources: [],
-      text: { tr: 'Disk kanaması, glokomun ilerlemesi için bilinen bir risk etkenidir.', en: 'A disc haemorrhage is a known risk factor for progression of glaucoma.' } });
+      text: { tr: 'Optik disk hemorajisi, glokom progresyonu için bilinen bir risk faktörüdür.', en: 'Optic disc haemorrhage is a known risk factor for glaucoma progression.' } });
   }
   assessment.push({ id: 'l-fibres', from: 'literature', link: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7375168/', sources: [],
-    text: { tr: 'İki ölçüm arasında 5 µm ya da daha çok incelme, tek başına ilerlemeyi göstermez.', en: 'Thinning of 5 µm or more between two measurements does not show progression by itself.' } });
+    text: { tr: 'İki ölçüm arasında 5 µm veya üzeri incelme, tek başına progresyon göstergesi değildir.', en: 'Thinning of 5 µm or more between two measurements is not in itself evidence of progression.' } });
   if (groups.some(g => g.topic === 'signal')) tests.push({ id: 't-signal', from: 'models', models: ['B'], sources: cells('signal', 'left', [1, 2]),
-    text: { tr: 'Sol OCT’nin daha güçlü sinyalle yinelenmesi', en: 'Repeat the left OCT scan with a stronger signal' } });
+    text: { tr: 'Sol OCT çekiminin daha yüksek sinyal gücüyle tekrarı', en: 'Repeat the left OCT scan with higher signal strength' } });
   const unknown: Line[] = [
-    { id: 'u-family', from: 'record', text: { tr: 'Ailede glokom olup olmadığı', en: 'Whether there is glaucoma in the family' }, sources: [{ kind: 'note', id: 'n4', quote: record.note[3]!.text }] },
-    { id: 'u-medicine', from: 'record', text: { tr: 'Tansiyon ilacının adı', en: 'The name of the blood pressure medicine' }, sources: [{ kind: 'note', id: 'n5', quote: record.note[4]!.text }] },
+    { id: 'u-family', from: 'record', text: { tr: 'Ailede glokom öyküsü', en: 'Family history of glaucoma' }, sources: [{ kind: 'note', id: 'n4', quote: record.note[3]!.text }] },
+    { id: 'u-medicine', from: 'record', text: { tr: 'Antihipertansif ilacın adı', en: 'Name of the antihypertensive drug' }, sources: [{ kind: 'note', id: 'n5', quote: record.note[4]!.text }] },
   ];
   return ([{ id: 'measured', lines: measured }, { id: 'assessment', lines: assessment }, { id: 'tests', lines: tests }, { id: 'unknown', lines: unknown }] as Section[])
     .map(s => ({ ...s, lines: s.lines.filter(x => !removed.has(x.id)) }));

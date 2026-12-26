@@ -1,20 +1,20 @@
 # Curalith demo
 
-**Three models read a patient's record. You are the physician: [noitcnuf.github.io/curalith-demo](https://noitcnuf.github.io/curalith-demo/)** (English and Turkish)
+**Three models review a sample glaucoma case. You are the physician: [noitcnuf.github.io/curalith-demo](https://noitcnuf.github.io/curalith-demo/)** (English and Turkish)
 
-[![The demo page: three models disagree about a line at the edge of the optic disc, shown enlarged beside them](docs/card.png)](https://noitcnuf.github.io/curalith-demo/)
+[![The demo page: three models disagree about a possible haemorrhage at the optic disc margin, shown enlarged beside them](docs/card.png)](https://noitcnuf.github.io/curalith-demo/)
 
 [Curalith](https://www.curalith.com) is a clinical reporting product I build. Several models read the same notes, measurements and images, and the physician gets a draft report. Its code stays closed. This repository is a small example written from scratch to show one idea in it: what happens between the models' answers and the report.
 
-The patient is invented and the images are drawings. **It is not a medical device and must not be used in care. No physician has reviewed its medical content.**
+It uses a sample case with schematic drawings and contains no real patient data. **It is not a medical device and must not be used in patient care. Its medical content has not been reviewed by a physician.**
 
 ## What it shows
 
-1. **The record comes first.** Each finding names its source: words in the note, one cell of the measurements, or a place on an image. A finding its source does not bear out is dropped before the models are compared.
-2. **No vote.** Two of the three models say the pressure in the left eye is 17 and under control. That value is from the previous visit; it is 22 now. Counting votes would have picked the mistake.
+1. **The record comes first.** Each finding names its source: words in the note, one cell of the measurements, or a place on an image. A finding its source does not support is removed before the models are compared.
+2. **No vote.** Two of the three models report an intraocular pressure of 17 mmHg in the left eye, under control. That value is from the previous visit; it is 22 mmHg now. A majority vote would have accepted the error.
 3. **A disagreement is a question.** When findings that fit the record still differ, the draft leaves a gap and asks the physician, who picks a reading or writes one. The report cannot be signed until every question is settled.
 4. **Calculations are not left to the models.** Changes and yearly rates come from ordinary code.
-5. **What nobody knows is written down**, next to the tests that would settle it.
+5. **Missing information is listed**, next to the tests that would settle it.
 
 | Rule | What it drops |
 |---|---|
@@ -28,7 +28,7 @@ The tests take each rule out in turn and check that a wrong finding then gets th
 
 ## Measured with real models
 
-The findings on the page were written for it. To see how the idea holds up, I put 100 invented records to five open models from different makers (Gemma 4 E4B, Granite 4.2 8B, Llama 3.1 8B, Ministral 3 8B, Qwen 3.5 4B), eight questions a record, each with one right answer. The questions and the scoring were [committed before the run](https://github.com/noitcnuf/curalith-demo/commit/5054c2b70604a1492b2c42bcda25c8495fb956be).
+The findings on the page were written for it. To see how the approach holds up, I put 100 synthetic patient records to five open models from different makers (Gemma 4 E4B, Granite 4.2 8B, Llama 3.1 8B, Ministral 3 8B, Qwen 3.5 4B), eight questions a record, each with one right answer. The questions and the scoring were [committed before the run](https://github.com/noitcnuf/curalith-demo/commit/5054c2b70604a1492b2c42bcda25c8495fb956be).
 
 Three models at a time, averaged over the ten ways to choose them:
 
@@ -44,7 +44,7 @@ Three models at a time, averaged over the ten ways to choose them:
 - **Recomputing is what worked.** Once the values are checked, the rest is arithmetic, so no wrong answer about a measurement gets through. Its price is that some right answers are stopped too and 13% of the questions go to the physician.
 - **What is left is reading.** Where the note only said that the bottle of drops had been changed, the models were asked whether the drops are used regularly. The right answer was "not recorded". They said yes in 103 of 115 cases, and no check here catches that.
 
-These are small models at one setting, with invented records in English and closed questions. They are not the models Curalith uses, and the numbers say nothing about Curalith. Intervals, single models and every choice of three are in [eval/RESULTS.md](eval/RESULTS.md), the raw answers in [eval/answers](eval/answers).
+These are small models at one setting, with synthetic records in English and closed questions. They are not the models Curalith uses, and the numbers say nothing about Curalith. Intervals, single models and every choice of three are in [eval/RESULTS.md](eval/RESULTS.md), the raw answers in [eval/answers](eval/answers).
 
 ```
 node eval/score.ts   # scores the stored answers again, no model needed
@@ -78,9 +78,9 @@ The page runs the same `src/engine.ts` that the tests run; the build only takes 
 
 ## Türkçe
 
-Curalith, hekime rapor taslağı hazırlayan bir klinik raporlama ürünü. Kodu kapalı. Bu depo, modellerin yanıtlarıyla rapor arasında ne olduğunu göstermek için uydurma bir hastayla sıfırdan yazıldı. [Sayfada](https://noitcnuf.github.io/curalith-demo/?lang=tr) hekim sizsiniz: kayda uymayan bulgular elenmiş, modellerin çeliştiği iki soru sizi bekliyor. Sayfadaki bulgular Claude ile yazıldı, orada canlı bir model çalışmıyor. Tıbbi cihaz değildir, hasta bakımında kullanılamaz.
+Curalith, hekime rapor taslağı hazırlayan bir klinik raporlama ürünü. Kodu kapalı. Bu depo, modellerin yanıtlarıyla rapor arasında ne olduğunu göstermek için örnek bir vakayla sıfırdan yazıldı. [Sayfada](https://noitcnuf.github.io/curalith-demo/?lang=tr) hekim sizsiniz: kayıtla uyuşmayan bulgular elenmiş, modellerin farklı sonuca vardığı iki soru kararınızı bekliyor. Sayfadaki bulgular Claude ile yazıldı, orada canlı bir model çalışmıyor. Gerçek hasta verisi içermez, tıbbi cihaz değildir ve hasta bakımında kullanılamaz.
 
-Beş açık modele 100 uydurma kayıt okutarak bir ölçüm de yaptım. Üç modelin çoğunluk oyu %13,2 yanılıyor; değerleri kayıtla karşılaştırıp sonucu kodla yeniden hesaplayınca bu %2,5'e iniyor. Geriye kalan hataların çoğunda modeller, notta yazmayan bir bilgiyi varmış gibi söylüyor.
+Beş açık modeli 100 sentetik hasta kaydı üzerinde ölçtüm. Üç modelin çoğunluk oyunda hata oranı %13,2; değerler kayıtla karşılaştırılıp sonuçlar yazılımla yeniden hesaplandığında %2,5'e iniyor. Kalan hataların çoğunda modeller, notta bulunmayan bir bilgiyi kayıtlıymış gibi bildiriyor.
 
 Neşet Özeren · [LinkedIn](https://www.linkedin.com/in/nesetozeren)
 

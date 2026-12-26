@@ -1,5 +1,5 @@
 name: measure
-# Puts the invented records to open-weight models on GitHub's own runners. No key and no outside service.
+# Puts the synthetic records to open-weight models on GitHub's own runners. No key and no outside service.
 # The answers land on a branch of their own; `node eval/score.ts` turns them into eval/RESULTS.md.
 on: workflow_dispatch
 permissions:

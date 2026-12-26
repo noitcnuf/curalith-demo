@@ -7,44 +7,44 @@ const T = {
   tr: {
     title: 'Curalith demo: modellerin çeliştiği yerde hekim karar verir',
     h1: 'Modellerin çeliştiği yerde hekim karar verir',
-    lead: (refused: number, open: number) => `Uydurma bir glokom hastasının kaydını üç model ayrı ayrı okudu. Kayda uymayan ${refused} bulgu elendi. Modellerin çeliştiği ${open} soruda karar sizin.`,
+    lead: (refused: number, open: number) => `Örnek bir glokom vakasını üç model birbirinden bağımsız değerlendirdi. Kayıtla uyuşmayan ${refused} bulgu elendi. Modellerin farklı sonuca vardığı ${open} soruda karar sizin.`,
     chart: 'Hasta kaydı', note: 'Not', cells: 'Ölçümler', images: 'Görüntüler', right: 'Sağ', left: 'Sol', eye: { right: 'sağ göz', left: 'sol göz' },
-    disc: 'Göz dibi', field: 'Görme alanı, son test', drawn: 'Çizimdir, gerçek görüntü değil.', close: 'Kapat', openChart: 'Hasta kaydını aç',
-    decide: 'Karar bekleyen sorular', holds: (m: string) => `Model ${m}`, own: 'Kendi yorumumu yazacağım', ownLabel: 'Yorumunuz',
-    out: 'Kayda uymayan bulgular', outLead: 'Bunlar modeller karşılaştırılmadan önce elendi. İki model basınçta aynı yanlışı yaptı; oylama olsaydı yanlış olan kazanırdı.',
-    draft: 'Rapor taslağı', draftLead: 'Kararlarınızla birlikte değişir. Hesapları modeller değil, ayrı bir kod yapar. Bu taslak tedavi önermez.',
-    sections: { measured: 'Ölçümler ve hesaplar', assessment: 'Değerlendirme', tests: 'Yinelenmesi gereken incelemeler', unknown: 'Kayıtta olmayan bilgiler' },
-    from: { calculation: 'hesap', models: 'model', physician: 'hekim kararı', literature: 'yayın', record: 'kayıt' },
+    disc: 'Fundus', field: 'Görme alanı, son test', drawn: 'Şematik çizimdir, klinik görüntü değildir.', close: 'Kapat', openChart: 'Hasta kaydını aç',
+    decide: 'Hekim kararı bekleyen sorular', holds: (m: string) => `Model ${m}`, own: 'Kendi değerlendirmemi yazacağım', ownLabel: 'Değerlendirmeniz',
+    out: 'Kayıtla doğrulanmayan bulgular', outLead: 'Bu bulgular, modeller karşılaştırılmadan önce elendi. İki model göz içi basıncında aynı hatayı yaptı; çoğunluk oyu esas alınsaydı hatalı değer kabul edilirdi.',
+    draft: 'Rapor taslağı', draftLead: 'Kararlarınıza göre güncellenir. Hesaplamaları modeller değil, ayrı bir yazılım modülü yapar. Tedavi önerisi içermez.',
+    sections: { measured: 'Ölçümler ve hesaplar', assessment: 'Değerlendirme', tests: 'Tekrarlanması önerilen tetkikler', unknown: 'Kayıtta bulunmayan bilgiler' },
+    from: { calculation: 'hesap', models: 'model', physician: 'hekim kararı', literature: 'literatür', record: 'kayıt' },
     waiting: (n: number) => `${n} soru karar bekliyor`, remove: 'Çıkar', restore: 'Geri al', removed: 'Rapordan çıkarıldı',
     sign: 'Raporu onayla', cannot: 'Karar bekleyen soru varken rapor onaylanamaz.', signed: 'Rapor onaylandı', reopen: 'Yeniden aç',
-    log: 'Hekimin yaptıkları', see: { note: 'Nota bak', cell: 'Ölçüme bak', image: 'Görüntüye bak' }, paper: 'Yayını aç',
-    foot: 'Uydurma bir hasta. Tıbbi cihaz değildir, hasta bakımında kullanılamaz; tıbbi içeriği bir hekim gözden geçirmedi. Modellerin yazdıkları Claude ile hazırlandı, burada canlı bir model çalışmıyor. Bu sayfa Curalith’in kodu değil, çalışma biçimini gösteren küçük bir örnek.',
-    measured: 'Beş açık modelle bunu ölçtüm. Üç modelin çoğunluk oyu %13 yanılıyor. Değerler kayıtla karşılaştırılıp sonuçlar kodla yeniden hesaplanınca oran %2,5’e iniyor, soruların %13’ü hekime kalıyor.', measurement: 'Ölçümü aç',
+    log: 'Hekim kararları', see: { note: 'Notu göster', cell: 'Ölçümü göster', image: 'Görüntüyü göster' }, paper: 'Yayını aç',
+    foot: 'Örnek vakadır, gerçek hasta verisi içermez. Tıbbi cihaz değildir ve hasta bakımında kullanılamaz; tıbbi içeriği bir hekim tarafından incelenmemiştir. Model bulguları Claude ile hazırlanmıştır, sayfada canlı bir model çalışmaz. Bu sayfa Curalith’in kodu değil, çalışma ilkesini gösteren küçük bir örnektir.',
+    measured: 'Bu yaklaşımı beş açık modelle ölçtüm. Üç modelin çoğunluk oyunda hata oranı %13. Değerler kayıtla karşılaştırılıp sonuçlar yazılımla yeniden hesaplandığında oran %2,5’e iniyor, soruların %13’ü hekime yönlendiriliyor.', measurement: 'Ölçümü aç',
     code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn', product: 'curalith.com',
   },
   en: {
     title: 'Curalith demo: where the models disagree, the physician decides',
     h1: 'Where the models disagree, the physician decides',
-    lead: (refused: number, open: number) => `Three models each read the record of an invented glaucoma patient. ${refused} findings that the record does not bear out were dropped. On ${open} questions the models disagree, and the decision is yours.`,
+    lead: (refused: number, open: number) => `Three models independently reviewed a sample glaucoma case. ${refused} findings that the record does not support were removed. On ${open} questions the models disagree, and the decision is yours.`,
     chart: 'Patient record', note: 'Note', cells: 'Measurements', images: 'Images', right: 'Right', left: 'Left', eye: { right: 'right eye', left: 'left eye' },
-    disc: 'Back of the eye', field: 'Visual field, last test', drawn: 'A drawing, not a real image.', close: 'Close', openChart: 'Open the patient record',
-    decide: 'Questions waiting for a decision', holds: (m: string) => `Model ${m}`, own: 'I will write my own reading', ownLabel: 'Your reading',
-    out: 'Findings the record does not bear out', outLead: 'These were dropped before the models were compared. Two models made the same mistake about the pressure; in a vote, the mistake would have won.',
-    draft: 'Draft report', draftLead: 'It changes with your decisions. The calculations are done by separate code, not by the models. This draft does not suggest treatment.',
-    sections: { measured: 'Measurements and calculations', assessment: 'Assessment', tests: 'Tests to repeat', unknown: 'Not in the record' },
-    from: { calculation: 'calculated', models: 'model', physician: 'physician’s decision', literature: 'paper', record: 'record' },
-    waiting: (n: number) => (n === 1 ? '1 question is waiting for a decision' : `${n} questions are waiting for a decision`), remove: 'Remove', restore: 'Put back', removed: 'Removed from the report',
-    sign: 'Sign the report', cannot: 'The report cannot be signed while a question is waiting.', signed: 'The report is signed', reopen: 'Reopen',
-    log: 'What the physician did', see: { note: 'See the note', cell: 'See the measurement', image: 'See the image' }, paper: 'Open the paper',
-    foot: 'The patient is invented. This is not a medical device and must not be used in care; no physician has reviewed its medical content. The models’ findings were written with Claude and no model runs here. This page is not Curalith’s code but a small example of how it works.',
-    measured: 'I measured this with five open models. A majority vote of three was wrong in 13% of its answers. Checking the values against the record and recomputing the answers in code brought that down to 2.5%, with 13% of the questions left to the physician.', measurement: 'Open the measurement',
+    disc: 'Fundus', field: 'Visual field, latest test', drawn: 'Schematic drawing, not a clinical image.', close: 'Close', openChart: 'Open the patient record',
+    decide: 'Questions awaiting a physician’s decision', holds: (m: string) => `Model ${m}`, own: 'I will write my own assessment', ownLabel: 'Your assessment',
+    out: 'Findings the record does not support', outLead: 'These were removed before the models were compared. Two models made the same error about intraocular pressure; a majority vote would have accepted it.',
+    draft: 'Draft report', draftLead: 'It is updated with your decisions. Calculations are performed by separate code, not by the models. It contains no treatment recommendation.',
+    sections: { measured: 'Measurements and calculations', assessment: 'Assessment', tests: 'Tests to repeat', unknown: 'Not documented in the record' },
+    from: { calculation: 'calculated', models: 'model', physician: 'physician’s decision', literature: 'literature', record: 'record' },
+    waiting: (n: number) => (n === 1 ? '1 question awaits a decision' : `${n} questions await a decision`), remove: 'Remove', restore: 'Put back', removed: 'Removed from the report',
+    sign: 'Sign the report', cannot: 'The report cannot be signed while a question is open.', signed: 'The report is signed', reopen: 'Reopen',
+    log: 'Physician’s decisions', see: { note: 'Show the note', cell: 'Show the measurement', image: 'Show the image' }, paper: 'Open the paper',
+    foot: 'Sample case; contains no real patient data. This is not a medical device and must not be used in patient care; its medical content has not been reviewed by a physician. The model findings were written with Claude and no model runs on this page. It is not Curalith’s code but a small example of how it works.',
+    measured: 'I measured this approach with five open models. A majority vote of three had an error rate of 13%. Checking the values against the record and recomputing the answers in code reduced it to 2.5%, with 13% of the questions referred to the physician.', measurement: 'Open the measurement',
     code: 'Code and tests', who: 'Neşet Özeren on LinkedIn', product: 'curalith.com',
   },
 };
 const TESTS: Record<Test, { name: Text; unit: string }> = {
-  pressure: { name: { tr: 'Göz basıncı', en: 'Eye pressure' }, unit: 'mmHg' },
-  fibres: { name: { tr: 'Sinir lifi kalınlığı', en: 'Nerve fibre thickness' }, unit: 'µm' },
-  field: { name: { tr: 'Görme alanı ortalaması', en: 'Mean of the visual field' }, unit: 'dB' },
+  pressure: { name: { tr: 'Göz içi basıncı', en: 'Intraocular pressure' }, unit: 'mmHg' },
+  fibres: { name: { tr: 'RNFL kalınlığı', en: 'RNFL thickness' }, unit: 'µm' },
+  field: { name: { tr: 'Görme alanı, ortalama sapma', en: 'Visual field, mean deviation' }, unit: 'dB' },
   signal: { name: { tr: 'OCT sinyal gücü', en: 'OCT signal strength' }, unit: '/ 10' },
   acuity: { name: { tr: 'Görme keskinliği', en: 'Visual acuity' }, unit: '' },
 };
@@ -171,14 +171,15 @@ const uniqueSources = (findings: Finding[]): Source[] => [...new Map(findings.fl
 function explain(p: Problem): string {
   const tr = state.language === 'tr';
   if (p.rule === 'value_in_cell') {
-    const name = TESTS[p.test].name[state.language].toLocaleLowerCase(tr ? 'tr' : 'en'), unit = TESTS[p.test].unit;
+    const title = TESTS[p.test].name[state.language], unit = TESTS[p.test].unit;
+    const name = /^\p{Lu}{2}/u.test(title) ? title : title[0]!.toLocaleLowerCase(tr ? 'tr' : 'en') + title.slice(1);      // an abbreviation keeps its capitals
     const other = p.foundAt.find(f => f.eye === p.eye) ?? p.foundAt[0];
     const where = !other ? '' : other.eye !== p.eye
       ? (tr ? ` ${show(p.claimed, p.test)} değeri ${t().eye[other.eye]}e ait.` : ` The value ${show(p.claimed, p.test)} belongs to the ${t().eye[other.eye]}.`)
       : (tr ? ` ${show(p.claimed, p.test)} değeri ${day(record.visits[other.visit]!)} tarihli muayeneden.` : ` The value ${show(p.claimed, p.test)} is from the visit of ${day(record.visits[other.visit]!)}.`);
     return (tr ? `Kayıtta ${t().eye[p.eye]} için ${name} ${show(p.recorded, p.test)} ${unit}.` : `In the record, ${name} of the ${t().eye[p.eye]} is ${show(p.recorded, p.test)} ${unit}.`) + where;
   }
-  if (p.rule === 'quote_in_note') return tr ? 'Notta böyle bir söz yok. Notta aile öyküsünün bilinmediği yazıyor.' : 'The note does not say this. It says the family history is not known.';
+  if (p.rule === 'quote_in_note') return tr ? 'Notta böyle bir ifade yok. Notta aile öyküsünün bilinmediği belirtiliyor.' : 'The note does not state this. It states that the family history is unknown.';
   return p.rule;
 }
 const dropped = () => el('section', {}, el('h2', {}, t().out), el('p', { class: 'lead' }, t().outLead),

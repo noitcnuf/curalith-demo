@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curalith demo: where the models disagree, the physician decides</title>
-<meta name="description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta name="description" content="Three models review a sample glaucoma case. Findings the record does not support are removed; where the models disagree, the physician decides.">
 <meta property="og:title" content="Curalith demo: where the models disagree, the physician decides">
-<meta property="og:description" content="Three models read an invented patient's record. What the record does not bear out is dropped; what they disagree on goes to the physician.">
+<meta property="og:description" content="Three models review a sample glaucoma case. Findings the record does not support are removed; where the models disagree, the physician decides.">
 <meta property="og:image" content="https://noitcnuf.github.io/curalith-demo/card.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@ main { max-width:1240px; margin:auto; padding:8px 20px 80px; }
 h1 { font-size:clamp(29px, 4.6vw, 44px); line-height:1.14; letter-spacing:-.02em; margin:18px 0 12px; max-width:22ch; text-wrap:balance; }
 h2 { font-size:23px; line-height:1.25; margin:0 0 10px; } h3 { font-size:18px; margin:0 0 8px; } p { margin:0 0 10px; }
 .lead { color:var(--muted); max-width:66ch; } .small { color:var(--muted); font-size:15px; }
-.work { margin-top:26px; } .reading { display:grid; gap:40px; min-width:0; }
+.work { margin-top:26px; } .reading { display:grid; grid-template-columns:minmax(0, 1fr); gap:40px; min-width:0; }
 .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
 .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; } .row h2 { margin:0; flex:1; } .end { margin-top:20px; }
 .question { border-left:5px solid var(--ask); margin-top:14px; } .question.settled { border-left-color:var(--done); }

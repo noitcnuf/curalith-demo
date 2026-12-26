@@ -102,7 +102,7 @@ export function report(r: ReturnType<typeof score>): string {
   const asked = r.seeds.length * QUESTIONS.length, sum = (f: (p: (typeof r.pairs)[number]) => number) => r.pairs.reduce((n, p) => n + f(p), 0);
   return `# Results
 
-Written by \`node eval/score.ts\` from the answers in \`eval/answers\`. ${r.seeds.length} invented records, ${QUESTIONS.length} questions each, ${r.models.length} models, ${asked * r.models.length} answers asked for.
+Written by \`node eval/score.ts\` from the answers in \`eval/answers\`. ${r.seeds.length} synthetic records, ${QUESTIONS.length} questions each, ${r.models.length} models, ${asked * r.models.length} answers asked for.
 Intervals are 95%, from drawing whole records again 2,000 times.
 
 ## Three models together
