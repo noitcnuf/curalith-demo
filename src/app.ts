@@ -19,6 +19,7 @@ const T = {
     sign: 'Raporu onayla', cannot: 'Karar bekleyen soru varken rapor onaylanamaz.', signed: 'Rapor onaylandı', reopen: 'Yeniden aç',
     log: 'Hekimin yaptıkları', see: { note: 'Nota bak', cell: 'Ölçüme bak', image: 'Görüntüye bak' }, paper: 'Yayını aç',
     foot: 'Uydurma bir hasta. Tıbbi cihaz değildir, hasta bakımında kullanılamaz; tıbbi içeriği bir hekim gözden geçirmedi. Modellerin yazdıkları Claude ile hazırlandı, burada canlı bir model çalışmıyor. Bu sayfa Curalith’in kodu değil, çalışma biçimini gösteren küçük bir örnek.',
+    measured: 'Beş açık modelle bunu ölçtüm. Üç modelin çoğunluk oyu %13 yanılıyor. Değerler kayıtla karşılaştırılıp sonuçlar kodla yeniden hesaplanınca oran %2,5’e iniyor, soruların %13’ü hekime kalıyor.', measurement: 'Ölçümü aç',
     code: 'Kod ve testler', who: 'Neşet Özeren, LinkedIn', product: 'curalith.com',
   },
   en: {
@@ -36,6 +37,7 @@ const T = {
     sign: 'Sign the report', cannot: 'The report cannot be signed while a question is waiting.', signed: 'The report is signed', reopen: 'Reopen',
     log: 'What the physician did', see: { note: 'See the note', cell: 'See the measurement', image: 'See the image' }, paper: 'Open the paper',
     foot: 'The patient is invented. This is not a medical device and must not be used in care; no physician has reviewed its medical content. The models’ findings were written with Claude and no model runs here. This page is not Curalith’s code but a small example of how it works.',
+    measured: 'I measured this with five open models. A majority vote of three was wrong in 13% of its answers. Checking the values against the record and recomputing the answers in code brought that down to 2.5%, with 13% of the questions left to the physician.', measurement: 'Open the measurement',
     code: 'Code and tests', who: 'Neşet Özeren on LinkedIn', product: 'curalith.com',
   },
 };
@@ -218,7 +220,7 @@ function render(): void {
     el('h1', {}, t().h1), el('p', { class: 'lead' }, t().lead(refused.length, questions.length)),
     el('div', { class: 'work' }, el('div', { class: 'reading' }, el('section', {}, el('h2', {}, t().decide), questions.map(question)), dropped(), report()), chart()),
     el('button', { type: 'button', class: 'main opener', onclick: () => { state.chartOpen = true; render(); } }, t().openChart),
-    el('footer', {}, el('p', {}, t().foot), el('p', {}, el('a', { href: 'https://github.com/noitcnuf/curalith-demo' }, t().code), ' · ', el('a', { href: 'https://www.curalith.com' }, t().product), ' · ', el('a', { href: 'https://www.linkedin.com/in/nesetozeren' }, t().who))));
+    el('footer', {}, el('p', {}, t().measured, ' ', el('a', { href: 'https://github.com/noitcnuf/curalith-demo#measured-with-real-models' }, t().measurement)), el('p', {}, t().foot), el('p', {}, el('a', { href: 'https://github.com/noitcnuf/curalith-demo' }, t().code), ' · ', el('a', { href: 'https://www.curalith.com' }, t().product), ' · ', el('a', { href: 'https://www.linkedin.com/in/nesetozeren' }, t().who))));
   if (key) [...document.querySelectorAll<HTMLElement>(`[${key[0]}]`)].find(n => n.getAttribute(key[0]) === key[1])?.focus({ preventScroll: true });
   scrollTo(0, y);
 }

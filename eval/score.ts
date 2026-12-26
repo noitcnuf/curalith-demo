@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { compare, problemsOf, rules } from '../src/engine.ts';
 import type { Finding, Problem } from '../src/types.ts';
-import { type Case, ON_NOTE, QUESTIONS, type Question, type Raw, findingsOf, follows, makeCase, randomFrom } from './records.ts';
+import { type Case, ON_NOTE, QUESTIONS, type Question, type Raw, findingsOf, follows, makeCase, questions, randomFrom } from './records.ts';
 
 /** Scores the stored answers and writes RESULTS.md. No model is needed for this step.
  *  node eval/score.ts [--check] */
@@ -89,8 +89,13 @@ export function score(rows: Row[]) {
   const everything = [...all.values()].flat();
   const byRule = (Object.keys(rules) as Problem['rule'][]).map(rule => ({ rule,
     wrong: count(everything, x => !x.right && x.problems.some(p => p.rule === rule)), right: count(everything, x => x.right && x.problems.some(p => p.rule === rule)) }));
+  const reading = ON_NOTE.flatMap(q => questions[q].answers.map(says => {
+    const answers = seeds.filter(s => cases.get(s)!.truth[q] === says).flatMap(s => models.flatMap(m => at(m, s).filter(x => x.f.topic === q).map(x => x.f.position)));
+    const others = answers.filter(a => a !== says), common = [...new Set(others)].map(a => [a, count(others, x => x === a)] as const).sort((a, b) => b[1] - a[1])[0];
+    return { q, says, asked: answers.length, wrong: others.length, common };
+  }));
   const byQuestion = QUESTIONS.map(q => ({ q, wrong: models.map(m => count(seeds, s => missed(m, s, q) !== null)) }));
-  return { models, seeds, perModel, policies, pairs, unanimous, byRule, byQuestion };
+  return { models, seeds, perModel, policies, pairs, unanimous, reading, byRule, byQuestion };
 }
 
 export function report(r: ReturnType<typeof score>): string {
@@ -140,6 +145,14 @@ Out of ${r.seeds.length} records.
 | Question | ${r.models.map(m => `\`${m}\``).join(' | ')} |
 |---|${r.models.map(() => '---|').join('')}
 ${r.byQuestion.map(x => `| \`${x.q}\` | ${x.wrong.join(' | ')} |`).join('\n')}
+
+## Reading the note
+
+No check here looks at what a line means, so these get through all of them. All ${r.models.length} models together.
+
+| Question | Right answer | Wrong | Most common wrong answer |
+|---|---|---|---|
+${r.reading.map(x => `| \`${x.q}\` | \`${x.says}\` | ${x.wrong} of ${x.asked} | ${x.common ? `\`${x.common[0]}\` (${x.common[1]})` : ''} |`).join('\n')}
 
 ## Each choice of three
 
