@@ -1,0 +1,3 @@
+ollama version is 0.40.26
+NAME          ID              SIZE      MODIFIED       
+gemma4:e4b    dc35e8d9c606    6.6 GB    34 minutes ago    

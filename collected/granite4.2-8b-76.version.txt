@@ -1,0 +1,3 @@
+ollama version is 0.40.26
+NAME             ID              SIZE      MODIFIED          
+granite4.2:8b    f586c02fdecd    5.3 GB    About an hour ago    
